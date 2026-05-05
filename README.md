@@ -172,8 +172,6 @@ Screenshot of the generated HTML report (`report.html`):
 
 ![Security score report](docs/images/image.png)
 
-If the image does not render in your viewer or on GitHub, confirm `docs/images/image.png` exists at this path and is **committed** to the repository (binary files are easy to leave untracked). For a vector fallback that always ships with the repo, use [`docs/images/report-preview.svg`](docs/images/report-preview.svg).
-
 ## Upstream
 
 Java sec-score: same workspace under `Cloudera-Sec/sec-score`. The bundled JSON here is **not** a verbatim copy; it is migrated for CDP with `scripts/migrate_rules_cdp719.py`. Refresh from upstream if needed, then re-run the script and re-validate against your clusters.
