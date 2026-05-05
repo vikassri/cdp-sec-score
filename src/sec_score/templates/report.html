@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --pass: #059669;
+      --pass-bg: #ecfdf5;
+      --fail: #dc2626;
+      --fail-bg: #fef2f2;
+      --fatal: #7c2d12;
+      --fatal-bg: #fff7ed;
+      --warn: #d97706;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 24px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: "DM Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .masthead {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+      color: #f8fafc;
+      padding: 2rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(255,255,255,0.12), transparent 50%);
+      pointer-events: none;
+    }
+    .masthead-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+    .masthead h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .masthead .sub {
+      margin: 0;
+      color: rgba(248, 250, 252, 0.75);
+      font-size: 0.9rem;
+      max-width: 42rem;
+    }
+    .masthead .meta {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: rgba(248, 250, 252, 0.55);
+      font-family: var(--mono);
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem; }
+
+    .executive {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .exec-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .exec-card .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .exec-card .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .exec-card .value.accent { color: var(--accent); }
+    .exec-card .value.warn { color: var(--warn); }
+    .exec-card .value.fail { color: var(--fail); }
+
+    .cluster-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .cluster-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.35rem 1.5rem;
+      background: linear-gradient(180deg, #fafafa 0%, var(--surface) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .cluster-title-block h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .cluster-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cluster-meta code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--bg);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .score-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .score-ring {
+      --pct: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--border) 0);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .mini-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .stat-pill.ok { background: var(--pass-bg); color: var(--pass); }
+    .stat-pill.bad { background: var(--fail-bg); color: var(--fail); }
+    .stat-pill.fatal { background: var(--fatal-bg); color: var(--fatal); }
+
+    .alert-fatal {
+      margin: 0 1.5rem 1rem;
+      padding: 0.65rem 1rem;
+      background: var(--fatal-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--fatal);
+      font-weight: 500;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .filter-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+    .filter-search {
+      flex: 1;
+      min-width: 180px;
+      max-width: 280px;
+      margin-left: auto;
+      font-family: var(--font);
+      font-size: 0.85rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .filter-search:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.results {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.results thead th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.results tbody td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.results tbody tr:last-child td { border-bottom: none; }
+    table.results tbody tr:hover td { background: #f1f5f9; }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-status.pass { background: var(--pass-bg); color: var(--pass); }
+    .badge-status.fail { background: var(--fail-bg); color: var(--fail); }
+    .badge-fatal {
+      margin-left: 0.35rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--fatal-bg);
+      color: var(--fatal);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      background: var(--bg);
+      border-radius: 4px;
+      color: #475569;
+    }
+    .rule-id { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+    .rule-title { font-weight: 600; color: var(--text); }
+    .msg-cell {
+      color: #334155;
+      max-width: 28rem;
+    }
+    .pts { font-weight: 600; font-family: var(--mono); color: var(--muted); }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+    .doc-link:hover { text-decoration: underline; }
+    .cats {
+      margin-top: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+    .cat {
+      font-size: 0.65rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--muted);
+    }
+    .empty-state strong { color: var(--text); display: block; margin-bottom: 0.35rem; }
+
+    details.raw {
+      margin-top: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    details.raw summary {
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    details.raw summary::-webkit-details-marker { display: none; }
+    details.raw summary::before {
+      content: "▸";
+      font-size: 0.65rem;
+      transition: transform 0.15s;
+    }
+    details.raw[open] summary::before { transform: rotate(90deg); }
+    details.raw pre {
+      margin: 0;
+      padding: 1rem;
+      max-height: 22rem;
+      overflow: auto;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    tr.results-row-hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>{{ title }}</h1>
+    <p class="sub">Configuration security score from your Cloudera Manager deployment. Higher scores mean more controls passed; review failures (especially fatal) to prioritize remediation.</p>
+    <p class="meta">Generated {{ generated_at }}</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  {% if clusters|length > 0 %}
+  <section class="executive" aria-label="Summary across clusters">
+    <div class="exec-card">
+      <div class="label">Overall score</div>
+      <div class="value accent">{{ overall.percentage }}</div>
+      <div class="label" style="margin-top:0.5rem;font-weight:500;text-transform:none;letter-spacing:0;">{{ overall.totalScore }} / {{ overall.maximumScore }} weighted points</div>
+    </div>
+    <div class="exec-card">
+      <div class="label">Clusters in report</div>
+      <div class="value">{{ overall.clusterCount }}</div>
+    </div>
+    <div class="exec-card">
+      <div class="label">Checks executed</div>
+      <div class="value">{{ overall.rulesExecuted }}</div>
+    </div>
+    <div class="exec-card">
+      <div class="label">Failed checks</div>
+      <div class="value {% if overall.failedTotal %}fail{% endif %}">{{ overall.failedTotal }}</div>
+    </div>
+    {% if overall.fatalTotal %}
+    <div class="exec-card">
+      <div class="label">Fatal failures</div>
+      <div class="value fail">{{ overall.fatalTotal }}</div>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% for c in clusters %}
+  <article class="cluster-card cluster-section" data-active-filter="all">
+    <div class="cluster-header">
+      <div class="cluster-title-block">
+        <h2>{{ c.clusterDisplayName or c.clusterName }}</h2>
+        <div class="cluster-meta">
+          <span>Name <code>{{ c.clusterName }}</code></span>
+          {% if c.fullVersion %}<span>{{ c.fullVersion }}</span>{% endif %}
+          {% if c.version %}<span>{{ c.version }}</span>{% endif %}
+          {% if c.deploymentTimestamp %}<span>{{ c.deploymentTimestamp }}</span>{% endif %}
+          {% if c.ruleListVersion %}<span>Rules <code style="font-size:0.75rem">{{ c.ruleListVersion }}</code></span>{% endif %}
+        </div>
+      </div>
+      <div class="score-block">
+        <div class="score-ring" style="--pct: {{ c.passRateFloat }}">
+          <div class="score-ring-inner">{{ c.percentage }}</div>
+        </div>
+        <div>
+          <div class="mini-stats">
+            <span class="stat-pill ok">{{ c.passedCount }} passed</span>
+            <span class="stat-pill bad">{{ c.failedCount }} failed</span>
+            {% if c.fatalFailedCount %}<span class="stat-pill fatal">{{ c.fatalFailedCount }} fatal</span>{% endif %}
+          </div>
+          <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--muted);">{{ c.totalScore }} / {{ c.maximumScore }} pts · {{ c.executedResultsCount }} rules</div>
+        </div>
+      </div>
+    </div>
+
+    {% if c.hasFatalFailures %}
+    <div class="alert-fatal" role="alert">This cluster has <strong>fatal</strong> failed checks. Treat remediations as high priority.</div>
+    {% endif %}
+
+    <div class="toolbar">
+      <span style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-right:0.25rem">Filter</span>
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="fail">Failures only</button>
+      <button type="button" class="filter-btn" data-filter="fatal">Fatal only</button>
+      <input type="search" class="filter-search" placeholder="Search description, message, service…" aria-label="Filter rows by text"/>
+    </div>
+
+    <div class="table-wrap">
+      <table class="results">
+        <thead>
+          <tr>
+            <th style="width:7rem">Status</th>
+            <th style="width:4rem">Rule</th>
+            <th>Check &amp; outcome</th>
+            <th style="width:6rem">Service</th>
+            <th style="width:4rem">Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in c.resultList %}
+          <tr
+            data-pass="{{ 'true' if r.pass else 'false' }}"
+            data-fatal="{{ 'true' if (r.fatal and not r.pass) else 'false' }}"
+          >
+            <td>
+              {% if r.pass %}
+              <span class="badge-status pass">Pass</span>
+              {% else %}
+              <span class="badge-status fail">Fail</span>
+              {% endif %}
+              {% if r.fatal and not r.pass %}<span class="badge-fatal">Fatal</span>{% endif %}
+            </td>
+            <td><span class="rule-id">{{ r.id }}</span></td>
+            <td>
+              <div class="rule-title">{{ r.description }}</div>
+              <div class="msg-cell">{{ r.message }}</div>
+              {% if r.categories %}
+              <div class="cats">
+                {% for cat in r.categories %}
+                <span class="cat">{{ cat }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if r.documentation %}
+              <a class="doc-link" href="{{ r.documentation }}" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+              {% endif %}
+            </td>
+            <td>{% if r.service %}<span class="service-tag">{{ r.service }}</span>{% else %}<span class="rule-id">—</span>{% endif %}</td>
+            <td><span class="pts">{{ r.score }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+  {% endfor %}
+
+  {% if clusters|length == 0 %}
+  <div class="cluster-card empty-state">
+    <strong>No clusters in this report</strong>
+    <span>By default only clusters with an HDFS service are scored. Pass <code style="font-family:var(--mono);font-size:0.85rem">--cluster</code> with cluster names from your deployment JSON.</span>
+  </div>
+  {% endif %}
+
+  <details class="raw">
+    <summary>Developer · raw JSON</summary>
+    <pre><code>{{ clusters_json }}</code></pre>
+  </details>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll(".cluster-section").forEach(function (section) {
+    var table = section.querySelector(".results tbody");
+    if (!table) return;
+    var rows = [].slice.call(table.querySelectorAll("tr"));
+    var buttons = section.querySelectorAll(".filter-btn");
+    var search = section.querySelector(".filter-search");
+
+    function apply() {
+      var filter = section.getAttribute("data-active-filter") || "all";
+      var q = (search && search.value ? search.value : "").toLowerCase().trim();
+
+      rows.forEach(function (tr) {
+        var pass = tr.getAttribute("data-pass") === "true";
+        var fatal = tr.getAttribute("data-fatal") === "true";
+        var show = true;
+
+        if (filter === "fail" && pass) show = false;
+        if (filter === "fatal" && !fatal) show = false;
+
+        if (show && q.length) {
+          var text = (tr.textContent || "").toLowerCase();
+          if (text.indexOf(q) === -1) show = false;
+        }
+
+        tr.classList.toggle("results-row-hidden", !show);
+      });
+
+      buttons.forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        section.setAttribute("data-active-filter", btn.getAttribute("data-filter"));
+        apply();
+      });
+    });
+
+    if (search) {
+      search.addEventListener("input", apply);
+    }
+  });
+})();
+</script>
+</body>
+</html>

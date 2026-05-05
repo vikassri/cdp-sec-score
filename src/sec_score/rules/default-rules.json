@@ -1,0 +1,2287 @@
+{
+  "ruleList": [
+    {
+      "id": 1,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hadoop_security_authentication']/value='kerberos'",
+      "level": 1,
+      "description": "HDFS Kerberos",
+      "service": "HDFS",
+      "fatal": true,
+      "passMessage": "HDFS Kerberos is configured",
+      "errorMessage": "Cluster's HDFS is not secured.  Any host with network access to the cluster can compromise all data within the cluster.  Including access, manipulation and deletion.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 100,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 2,
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='AGENT_TLS']/value[text()='true']",
+      "level": 2,
+      "description": "Agent TLS",
+      "service": "Cloudera Manager",
+      "fatal": true,
+      "passMessage": "Agent TLS is configured",
+      "errorMessage": "Agent TLS is not configured.  Transport Layer Security encrypts the communication between Cloudera Manager and the Cloudera Manager Agents.  Sensitive login information is transferred to nodes and should be encrypted.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 50,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 3,
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='NEED_AGENT_VALIDATION']/value[text()='true']",
+      "level": 2,
+      "description": "Agent TLS with authentication",
+      "service": "Cloudera Manager",
+      "fatal": true,
+      "passMessage": "TLS Authentication of Agents to Server is configured",
+      "errorMessage": "TLS Authentication of Agents to Server is not configured.  This configuration of Transport Layer Security prevents rogue hosts from being added to the cluster.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 3,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 4,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='ssl_enable']/value='true'",
+      "level": 2,
+      "description": "Hue TLS",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue is configured to use TLS",
+      "errorMessage": "Hue is not configured for TLS (HTTPS).  Login credentials can be observed on the network in addition to data returned as results from queries.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 5,
+      "preConditionXPath": "/Security/sec-inspector/ObjectNode",
+      "ruleXPath": "/Security/sec-inspector/ObjectNode/failedHostsWithError/*",
+      "level": 1,
+      "description": "Security Inspector Failures",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "failOnTrue": true,
+      "passMessage": "All hosts passed the host inspector",
+      "errorMessage": "One or more hosts failed the host inspector.",
+      "score": 2,
+      "categories": [
+        "miscellaneous"
+      ]
+    },
+    {
+      "id": 7,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//config/items[name='disk_spill_encryption']/value='true'",
+      "level": 2,
+      "description": "Impala disk spill encryption",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured with disk spill encryption.",
+      "errorMessage": "Impala is not configured for disk spill encryption.  Temporary data for Impala queries that does not fit in memory will be written unencrypted to disk.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Ephemeral on-disk encryption"
+      ]
+    },
+    {
+      "id": 8,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='kms_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/name]",
+      "level": 2,
+      "description": "HDFS KMS",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS KMS is configured.",
+      "errorMessage": "HDFS KMS is not configured.  The HDFS Key Management Service provides a scalable and robust key management platform, and is required for providing encryption at rest in HDFS.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 40,
+      "categories": [
+        "Encryption at rest"
+      ]
+    },
+    {
+      "id": 9,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Solr configured for Apache Ranger",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr references the Ranger service for authorization and auditing.",
+      "errorMessage": "Solr is not configured to use Apache Ranger. Ranger provides centralized authorization and audit for Solr and other CDP services.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 10,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 10,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Kafka configured for Apache Ranger",
+      "service": "Kafka",
+      "fatal": false,
+      "passMessage": "Kafka references the Ranger service for authorization and auditing.",
+      "errorMessage": "Kafka is not configured to use Apache Ranger. Ranger provides centralized authorization and audit for Kafka in CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 10,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 11,
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "level": 2,
+      "description": "Apache Atlas",
+      "service": "Apache Atlas",
+      "fatal": false,
+      "passMessage": "Apache Atlas is installed alongside HDFS.",
+      "errorMessage": "Apache Atlas is not installed. Atlas replaces Cloudera Navigator for metadata, classification, and lineage in CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 40,
+      "categories": [
+        "Audit",
+        "Lineage"
+      ]
+    },
+    {
+      "id": 12,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='LDAP_URL']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='LDAP_URL']/value[starts-with(text(), 'ldaps:')]",
+      "level": 2,
+      "description": "Cloudera Manager configured to use LDAPS rather than LDAP",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "passMessage": "CM uses LDAPS rather than LDAP.",
+      "errorMessage": "Cloudera Manager is configured to use LDAP rather than LDAPS.  Login credentials can be observed on the network between Cloudera Manager and the LDAP server.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 13,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hadoop_security_authentication']/value='kerberos' or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='kerberos.auth.enable']/value='true' or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_security_authentication']/value='kerberos' or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//config/items[name='solr_security_authentication']/value='kerberos'",
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='KRB_ENC_TYPES']/value[contains(text(), 'hmac') or contains(text(), 'des')]",
+      "level": 1,
+      "description": "Kerberos encryption types",
+      "service": "General",
+      "fatal": false,
+      "passMessage": "Strong encryption types used for Kerberos.",
+      "errorMessage": "Weak encryption types used for Kerberos {0}.  Weak encryption types can be broken by modern computers and will provide less security than other encryption types.",
+      "failOnTrue": "true",
+      "score": 5,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 14,
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='WEB_TLS']/value='true'",
+      "level": 2,
+      "description": "CM web TLS",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "passMessage": "Cloudera Manager admin console protected through TLS",
+      "errorMessage": "Cloudera Manager is not configured to apply TLS for the admin console.  Login credentials and data can be observed on the network between a web browser and Cloudera Manager.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 15,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//items[name='ranger_audit_hdfs_dir']/value[text()!='']",
+      "level": 3,
+      "description": "Solr Ranger audit HDFS destination",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr has a Ranger audit HDFS destination configured.",
+      "errorMessage": "Solr is missing a Ranger audit HDFS destination (ranger_audit_hdfs_dir). Ranger audits should be persisted for Solr.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 16,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//items[name='yarn_acl_enable']/value[text()='false']",
+      "level": 1,
+      "description": "YARN Admin ACLs enabled",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "YARN Admin ACLs are enabled.",
+      "errorMessage": "YARN Admin ACLs are disabled.  Any user can cancel or affect YARN jobs submitted by other users.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 17,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']//config/items[name='hadoop_kms_authentication_type']/value='kerberos'",
+      "level": 2,
+      "description": "KMS Kerberos authentication",
+      "service": "KMS",
+      "fatal": true,
+      "passMessage": "KMS Kerberos authentication is enabled.",
+      "errorMessage": "KMS Kerberos authentication is disabled.  This allows insecure authentication to the KMS",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 10,
+      "categories": [
+        "Authentication",
+        "Encryption at rest"
+      ]
+    },
+    {
+      "id": 18,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='dfs_encrypt_data_transfer']/value='true'",
+      "level": 2,
+      "description": "HDFS encrypted data transport",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS encrypted data transport is enabled.",
+      "errorMessage": "HDFS encrypted data transport is disabled.  Data transferred between HDFS Datanodes will be observable on the network.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 19,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='hadoop_rpc_protection']/value='authentication'",
+      "level": 2,
+      "description": "Hadoop RPC Protection",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "Hadoop RPC Protection is enabled.",
+      "errorMessage": "Hadoop RPC Protection is disabled.  HDFS issues commands between different roles through Remote Procedure Calls.  This configuration works with HDFS encrypted data transport to protect data transferred between Datanode roles.",
+      "documentation": "https://docs.cloudera.com/runtime/latest/scaling-namespaces/topics/hdfs-distcp-configure-rpc-protection.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 20,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='dfs_namenode_acls_enabled']/value='true'",
+      "level": 1,
+      "description": "HDFS Extended ACLs",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS Extended ACLs enabled.",
+      "errorMessage": "HDFS Extended ACLs disabled. Access Control Lists allow for fine grained control access control of files within HDFS.  Extended ACLs are typically required when enforcing Ranger-based access policies on HDFS.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/configuration-properties/topics/cm_props_cdh710_hdfs.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 21,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "HDFS Ranger integration",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS is configured to use the Ranger service (HDFS Ranger plugin dependency).",
+      "errorMessage": "HDFS is not wired to Apache Ranger. Enable the Ranger HDFS plugin in Cloudera Manager so HDFS honors Ranger policies consistently.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 22,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services//config/items[name='dfs_datanode_port']/value[text()<1024]",
+      "level": 1,
+      "description": "HDFS DataNode transceiver port is above 1024",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS DataNode transceiver port is above 1024.",
+      "errorMessage": "HDFS DataNode transceiver port is below 1024.  Ports less than 1024 require root authority to connect, preventing spoofing",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 23,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services//config/items[name='dfs_datanode_port']/value[text()<1024]",
+      "level": 1,
+      "description": "HDFS DataNode HTTP web UI port is above 1024",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS DataNode HTTP web UI port is above 1024.",
+      "errorMessage": "HDFS DataNode HTTP web UI port is below 1024.  Ports less than 1024 require root authority to connect, preventing spoofing",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 24,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/roles/type='HTTPFS'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='httpfs_use_ssl']/value='true'",
+      "level": 2,
+      "description": "HDFS HTTPFS TLS",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS HTTPFS TLS enabled.",
+      "errorMessage": "HDFS HTTPFS TLS disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 25,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='dfs_permissions_supergroup'][value!='supergroup']/value",
+      "level": 1,
+      "description": "HDFS Supergroup configuration",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS Supergroup configuration has been configured away from the default: {0}",
+      "errorMessage": "HDFS Supergroup configuration has not been configured away from the default (supergroup).  Default settings provide more information to a possible attacker",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 26,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hdfs_hadoop_ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "HDFS TLS for Web Consoles and Encrypted Shuffle",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS has TLS turned on for web consoles and encrypted shuffle",
+      "errorMessage": "HDFS does not have TLS turned on for web consoles or encrypted shuffle",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 27,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/config/items[name/text()='hbase_hadoop_ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "HBase TLS for Web Consoles",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase has TLS turned on for web consoles",
+      "errorMessage": "HBase does not have TLS turned on for web consoles",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 28,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roleConfigGroups[roleType='HBASERESTSERVER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roleConfigGroups[roleType='HBASERESTSERVER']/config/items[name/text()='hbase_restserver_ssl_enable']/value='true'",
+      "level": 2,
+      "description": "HBase TLS for the Rest Server",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase has TLS turned on for the Rest Server",
+      "errorMessage": "HBase does not have TLS turned on for the Rest Server",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 29,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roles[type='HBASERESTSERVER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_restserver_security_authentication']/value='kerberos'",
+      "level": 1,
+      "description": "HBase Authentication for the Rest Server",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase has authentication turned on for the Rest Server",
+      "errorMessage": "HBase does not have authentication turned on for the Rest Server",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 30,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roleConfigGroups[roleType='HBASETHRIFTSERVER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roleConfigGroups[roleType='HBASETHRIFTSERVER']/config/items[name/text()='hbase_thriftserver_http_use_ssl']/value='true'",
+      "level": 2,
+      "description": "HBase TLS for the Thrift Server",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase has TLS turned on for the Thrift Server",
+      "errorMessage": "HBase does not have TLS turned on for the Thrift Server",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 31,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']/roles[type='HBASETHRIFTSERVER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_thriftserver_security_authentication']/starts-with(value,'auth')",
+      "level": 1,
+      "description": "HBase Authentication for the Thrift Server",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase has authentication turned on for the Thrift Server",
+      "errorMessage": "HBase does not have authentication turned on for the Thrift Server",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 32,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/roles/type='NFSGATEWAY'",
+      "level": 1,
+      "description": "HDFS NFS Gateway",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS NFS Gateway is not enabled.",
+      "errorMessage": "HDFS NFS Gateway relies on local user ids on a client as well as the NFSv3 protocol.  This is a security risk and should be disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 33,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//items[name='enable_audit_event_log']/value='true'",
+      "level": 3,
+      "description": "Impala audit event collection",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala audit event logging is enabled.",
+      "errorMessage": "Impala audit event logging is disabled. Enable audit events so access and workload activity are captured (often consumed via Ranger and operational logging).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit",
+        "Lineage"
+      ]
+    },
+    {
+      "id": 34,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_ADMIN']//items[name='ranger_authentication_method']/value[text()!='']",
+      "level": 1,
+      "description": "Ranger Admin authentication method",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger Admin has an authentication method configured: {0}",
+      "errorMessage": "Ranger Admin is missing a configured authentication method. Set Ranger Admin authentication (for example LDAP or Kerberos) in Cloudera Manager.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 35,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Hive Ranger plugin dependency",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "Hive is configured to use Apache Ranger.",
+      "errorMessage": "Hive is not configured to use Apache Ranger.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 36,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='hiveserver2_enable_impersonation']/value='false'",
+      "level": 1,
+      "description": "Hive Impersonation Disabled",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "Hive impersonation is disabled.",
+      "errorMessage": "Hive impersonation should be disabled when using Ranger for SQL authorization to avoid bypassing fine-grained policies.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 37,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Impala Ranger plugin dependency",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured to use Apache Ranger.",
+      "errorMessage": "Impala is not configured to use Apache Ranger.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 38,
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='AUTH_BACKEND_ORDER']/value[text()=('LDAP_ONLY', 'EXTERNAL_ONLY_WITHOUT_DB_ADMINS', 'LDAP_THEN_DB', 'DB_THEN_LDAP')]",
+      "level": 1,
+      "description": "Cloudera Manager configured to authenticate against LDAP",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "failOnTrue": false,
+      "passMessage": "Cloudera Manager is configured to authenticate against LDAP.",
+      "errorMessage": "Cloudera Manager should be configured to authenticate against LDAP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 5,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 40,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Atlas integrated with Apache Ranger",
+      "service": "Apache Atlas",
+      "fatal": false,
+      "failOnTrue": false,
+      "passMessage": "Atlas is configured to use Ranger (plugin/authorization dependency).",
+      "errorMessage": "Atlas should reference the Ranger service in Cloudera Manager so metadata authorization aligns with CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 41,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//config/items[name='solr_security_authentication']/value='kerberos'",
+      "level": 1,
+      "description": "Solr Kerberos",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr is configured for Kerberos authentication.",
+      "errorMessage": "Solr does not have authentication enabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 50,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 42,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//items[name='ranger_audit_hdfs_dir']/value[text()!='']",
+      "level": 3,
+      "description": "Solr Ranger audit destination",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr is configured with a Ranger audit HDFS destination.",
+      "errorMessage": "Solr should define ranger_audit_hdfs_dir so Ranger audit records for Solr can be persisted reliably.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 43,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OZONE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OZONE']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 3,
+      "description": "Ozone Ranger plugin dependency",
+      "service": "Ozone",
+      "fatal": false,
+      "passMessage": "Ozone references the Ranger service.",
+      "errorMessage": "Ozone should use Apache Ranger for authorization when Ranger is deployed.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 44,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 3,
+      "description": "HBase Ranger plugin dependency",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase references the Ranger service.",
+      "errorMessage": "HBase should use Apache Ranger for authorization in secure CDP clusters.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 45,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 3,
+      "description": "Kafka Ranger plugin dependency",
+      "service": "Kafka",
+      "fatal": false,
+      "passMessage": "Kafka references the Ranger service.",
+      "errorMessage": "Kafka should use Apache Ranger for authorization when Ranger is deployed in the cluster.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 46,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//items[name='atlas_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']/name]",
+      "level": 3,
+      "description": "Impala lineage via Atlas",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured to publish metadata to Atlas.",
+      "errorMessage": "Impala should reference Apache Atlas for metadata and lineage (Navigator replacement in CDP).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit",
+        "Lineage"
+      ]
+    },
+    {
+      "id": 47,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='atlas_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']/name]",
+      "level": 3,
+      "description": "Hive lineage via Atlas",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "Hive is configured to publish metadata to Atlas.",
+      "errorMessage": "Hive should reference Apache Atlas for metadata and lineage (Navigator replacement in CDP).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit",
+        "Lineage"
+      ]
+    },
+    {
+      "id": 48,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managementService/roles[type='ACTIVITYMONITOR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managementService/roleConfigGroups[roleType='ACTIVITYMONITOR']//config/items[name='firehose_debug_port'][value='-1']",
+      "level": 1,
+      "description": "Activity Monitor Debug Web UI",
+      "service": "Cloudera Management Services",
+      "fatal": false,
+      "passMessage": "Activity Monitor Debug Web UI is disabled.",
+      "errorMessage": "Activity Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Debug Interfaces"
+      ]
+    },
+    {
+      "id": 49,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managementService/roles[type='EVENTSERVER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managementService/roleConfigGroups[roleType='EVENTSERVER']//config/items[name='eventserver_debug_port'][value='-1']",
+      "level": 1,
+      "description": "Event Server Debug Web UI",
+      "service": "Cloudera Management Services",
+      "fatal": false,
+      "passMessage": "Event Server Debug Web UI is disabled.",
+      "errorMessage": "Event Server Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Debug Interfaces"
+      ]
+    },
+    {
+      "id": 50,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managementService/roles[type='HOSTMONITOR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managementService/roleConfigGroups[roleType='HOSTMONITOR']//config/items[name='firehose_debug_port'][value='-1']",
+      "level": 1,
+      "description": "Host Monitor Debug Web UI",
+      "service": "Cloudera Management Services",
+      "fatal": false,
+      "passMessage": "Host Monitor Debug Web UI is disabled.",
+      "errorMessage": "Host Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Debug Interfaces"
+      ]
+    },
+    {
+      "id": 51,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roles[type='RANGER_USERSYNC'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_USERSYNC']//items[name='ranger.usersync.ldap.url']/value[starts-with(text(),'ldap://')]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_USERSYNC']//items[name='ranger.usersync.ldap.url']/value[starts-with(text(),'ldaps://')]",
+      "level": 1,
+      "description": "Ranger UserSync LDAPS",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger UserSync LDAP URL uses LDAPS.",
+      "errorMessage": "Ranger UserSync should use ldaps:// for LDAP connections when UserSync is enabled so credentials are not exposed on the wire.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Wire encryption",
+        "Authentication"
+      ]
+    },
+    {
+      "id": 52,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managementService/roles[type='REPORTSMANAGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managementService/roleConfigGroups[roleType='REPORTSMANAGER']//config/items[name='headlamp_debug_port'][value='-1']",
+      "level": 1,
+      "description": "Reports Manager Debug Web UI",
+      "service": "Cloudera Management Services",
+      "fatal": false,
+      "passMessage": "Reports Manager Debug Web UI is disabled.",
+      "errorMessage": "Reports Manager Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Debug Interfaces"
+      ]
+    },
+    {
+      "id": 53,
+      "preConditionXPath": "/Security/deployment/ObjectNode/managementService/roles[type='SERVICEMONITOR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/managementService/roleConfigGroups[roleType='SERVICEMONITOR']//config/items[name='firehose_debug_port'][value='-1']",
+      "level": 1,
+      "description": "Service Monitor Debug Web UI",
+      "service": "Cloudera Management Services",
+      "fatal": false,
+      "passMessage": "Service Monitor Debug Web UI is disabled.",
+      "errorMessage": "Service Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Debug Interfaces"
+      ]
+    },
+    {
+      "id": 54,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='auth_backend']/tokenize(value,',') = ('desktop.auth.backend.LdapBackend', 'desktop.auth.backend.SpnegoDjangoBackend', 'libsaml.backend.SAML2Backend', 'desktop.auth.backend.OAuthBackend','desktop.auth.backend.PamBackend') or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve']/tokenize(tokenize(value,'\\n')[starts-with(.,'backend')],'=')[2][tokenize(.,',') = ('desktop.auth.backend.LdapBackend', 'desktop.auth.backend.SpnegoDjangoBackend', 'libsaml.backend.SAML2Backend', 'desktop.auth.backend.OAuthBackend', 'desktop.auth.backend.PamBackend')]",
+      "level": 1,
+      "description": "Hue external authentication",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue is configured to use external authentication.",
+      "errorMessage": "Hue is not configured to use external authentication.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 55,
+      "preConditionXPath": "/Security/deployment/ObjectNode/versionInfo/version[number(tokenize(text(),'\\.')[1])=5]",
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='LDAP_USER_GROUPS']/value and /Security/deployment/ObjectNode/versionInfo/version[number(tokenize(text(),'\\.')[1])=5]",
+      "level": 1,
+      "description": "Cloudera Manager LDAP User Groups",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "passMessage": "Cloudera Manager has LDAP user groups configured",
+      "errorMessage": "Cloudera Manager has no LDAP user groups. Any authenticated users will have read-only access to CM.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 56,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/versionInfo/version[number(tokenize(text(),'\\.')[1])=5]",
+      "ruleXPath": "/Security/deployment/ObjectNode/managerSettings/items[name='LDAP_KEY_ADMIN_GROUPS']/value",
+      "level": 1,
+      "description": "Cloudera Manager Key Admin User Groups",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "passMessage": "Cloudera Manager has a Key Admin User Group configured {0}",
+      "errorMessage": "Cloudera Manager has no Key Admin user groups.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 57,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='extra_auth_to_local_rules']/value!=''",
+      "level": 1,
+      "description": "Auth to Local Rules",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "Additional Auth to Local Rules are configured.",
+      "errorMessage": "Additional Auth to Local Rules should be configured to ensure that cluster principals are isolated from other clusters.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 58,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']/roleConfigGroups[roleType='ATLAS_SERVER']//items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "Apache Atlas TLS",
+      "service": "Apache Atlas",
+      "fatal": false,
+      "passMessage": "Atlas Server TLS is enabled.",
+      "errorMessage": "Atlas Server TLS is not enabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 59,
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "level": 1,
+      "description": "Apache Ranger service installed",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Apache Ranger is installed.",
+      "errorMessage": "Apache Ranger is not installed. Ranger replaces Sentry for authorization in CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 5,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 60,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='atlas_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']/name] or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 1,
+      "description": "Hue governance integrations (Atlas / Ranger)",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue references Atlas and/or Ranger for governance in CDP.",
+      "errorMessage": "Hue should reference Apache Atlas and/or Ranger for metadata and authorization in CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 61,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//items[name='yarn_admin_acl']/value[text()!='*']",
+      "level": 1,
+      "description": "YARN Admin ACL default",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "YARN Admin ACL has been changed from the default * to: '{0}'",
+      "errorMessage": "YARN Admin ACL has not been changed from *.  Any user can cancel or affect YARN jobs submitted by other users.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 62,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='hiveserver2_enable_ssl']/value='true'",
+      "level": 2,
+      "description": "HiveServer2 TLS",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "HiveServer2 is configured for TLS encryption.",
+      "errorMessage": "HiveServer2 is not configured for TLS encryption.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 63,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']//items[name='enableSecurity']/value='true'",
+      "level": 1,
+      "description": "ZooKeeper Security Enabled",
+      "service": "ZooKeeper",
+      "fatal": true,
+      "passMessage": "Zookeeper Security is enabled.",
+      "errorMessage": "Zookeeper Security is not enabled",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 64,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='kerberos.auth.enable']/value='true'",
+      "level": 1,
+      "description": "Kafka Kerberos",
+      "service": "Kafka",
+      "fatal": true,
+      "passMessage": "Kafka Kerberos Authentication is enabled.",
+      "errorMessage": "Kafka Kerberos Authentication is not enabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 50,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 65,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_security_authentication']/value='kerberos'",
+      "level": 1,
+      "description": "HBase Kerberos",
+      "service": "HBase",
+      "fatal": true,
+      "passMessage": "HBase Kerberos authentication is enabled.",
+      "errorMessage": "HBase Kerberos authentication is not enabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 50,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 66,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']",
+      "ruleXPath": "not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='security.inter.broker.protocol'][not(starts-with(value/text(), 'SASL'))])",
+      "level": 2,
+      "description": "Kafka Inter-broker Protocol",
+      "service": "Kafka",
+      "fatal": false,
+      "passMessage": "Kafka Inter-broker Protocol is correctly set",
+      "errorMessage": "Kafka Inter-broker Protocol should be set to inferred, SASL_PLAINTEXT, SASL_SSL.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Authentication",
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 67,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KAFKA']//items[name='kafka.properties_role_safety_valve'][contains(value/text(),'listeners=')][contains(value/text(),'=PLAINTEXT') or contains(value/text(),',PLAINTEXT')]/value",
+      "level": 1,
+      "description": "Kafka Plaintext Listeners",
+      "service": "Kafka",
+      "fatal": false,
+      "passMessage": "Kafka does not have any unsecured listeners.",
+      "errorMessage": "Kafka has the following unsecured listeners: {0}",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "true",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 68,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OOZIE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OOZIE']//items[name='oozie_use_ssl']/value/text()='true'",
+      "level": 2,
+      "description": "Oozie TLS",
+      "service": "Oozie",
+      "fatal": false,
+      "passMessage": "Oozie TLS is configured.",
+      "errorMessage": "Oozie TLS is not configured.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 69,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OOZIE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='OOZIE']//property[name='oozie.service.AuthorizationService.security.enabled']/value/text()='true'",
+      "level": 1,
+      "description": "Oozie Authorization",
+      "service": "Oozie",
+      "fatal": false,
+      "passMessage": "Oozie authorization is configured.",
+      "errorMessage": "Oozie authorization is not configured.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 70,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//items[name='solr_use_ssl']/value='true'",
+      "level": 2,
+      "description": "Solr TLS",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr is configured to use TLS",
+      "errorMessage": "Solr is not configured for TLS (HTTPS)",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 71,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//config/items[name='client_services_ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "Impala client TLS enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured with TLS encryption for client connections.",
+      "errorMessage": "Impala is not configured with TLS encryption for client connections.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 72,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='CATALOGSERVER']//items[name='webserver_certificate_file'])=1",
+      "level": 2,
+      "description": "Impala Catalog Server webserver TLS enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured with TLS encryption for web servers.",
+      "errorMessage": "Impala is not configured with TLS encryption for web servers.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 73,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName][parcels[product='CDH'][stage='ACTIVATED']]/fullVersion[(number(tokenize(text(),'\\.')[1])>=7)] or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve'][contains(replace(value/text(),'\\s',''),'secure=true')]",
+      "level": 1,
+      "description": "Hue secure cookies",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue secure cookies are configured.",
+      "errorMessage": "Hue secure cookies are not configured.",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 74,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve']",
+      "level": 1,
+      "description": "Hue secure cookie timeout",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue secure cookie timeout is configured.",
+      "errorMessage": "Hue secure cookie timeout is not configured (defaults to two weeks).",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 75,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve'][contains(value/text(),'ttl=')]",
+      "ruleXPath": "exists(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve']/value/tokenize(tokenize(text(), '\n')[starts-with(normalize-space(.),'ttl')][last()],'=')[2][number(.)<=86400])",
+      "level": 1,
+      "description": "Hue secure cookie timeout",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue secure cookie timeout is configured to one day or less.",
+      "errorMessage": "Hue secure cookie timeout is configured to more than one day.",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 76,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='ssl_cacerts']",
+      "level": 2,
+      "description": "Hue as a TLS client",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue is configured as a TLS client.",
+      "errorMessage": "Hue is not configured as a TLS client.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 77,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_atlas_hook_enable']/value='true'",
+      "level": 3,
+      "description": "HBase Atlas hook",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase Atlas hook is enabled.",
+      "errorMessage": "HBase Atlas hook should be enabled so metadata flows to Apache Atlas when Atlas is deployed.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": false,
+      "score": 1,
+      "categories": [
+        "Lineage",
+        "Metadata"
+      ]
+    },
+    {
+      "id": 78,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 3,
+      "description": "YARN Ranger integration",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "YARN references Apache Ranger (queue ACLs via Ranger in CDP).",
+      "errorMessage": "YARN should reference Apache Ranger when Ranger is deployed for consistent queue and workload access policies.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": false,
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 79,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']//items[name='solr_service']/value[text()!='']",
+      "level": 3,
+      "description": "Ranger audit Solr dependency",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger is configured with a Solr service for audit indexing.",
+      "errorMessage": "Ranger should reference the Solr service used for audit events in CDP.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 80,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SCHEMAREGISTRY'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SCHEMAREGISTRY']//items[name='ranger_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/name]",
+      "level": 3,
+      "description": "Schema Registry Ranger integration",
+      "service": "Schema Registry",
+      "fatal": false,
+      "passMessage": "Schema Registry references Apache Ranger.",
+      "errorMessage": "Schema Registry should reference Apache Ranger when Ranger is deployed (Kafka ecosystem policies).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": false,
+      "score": 1,
+      "categories": [
+        "Audit",
+        "Lineage"
+      ]
+    },
+    {
+      "id": 81,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='atlas_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ATLAS']/name]",
+      "level": 3,
+      "description": "Hue Atlas integration",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue references Apache Atlas for metadata and lineage.",
+      "errorMessage": "Hue should reference Apache Atlas where Atlas is installed (Navigator replacement).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": false,
+      "score": 1,
+      "categories": [
+        "Audit"
+      ]
+    },
+    {
+      "id": 82,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name/text()='hbase_superuser'][value!='<>']",
+      "level": 1,
+      "description": "HBase Supergroup",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase Supergroup is configured.",
+      "errorMessage": "HBase Supergroup is not configured.  Grants can only be done from the superuser account.  This is an insecure practice as grants are not attached to a user.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 83,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name/text()='hbase_security_authorization']/value='true'",
+      "level": 1,
+      "description": "HBase Authorization",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase Authorization is enabled.",
+      "errorMessage": "HBase Authorization is not enabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 84,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//*[name='hbase.security.exec.permission.checks']/value='true'",
+      "level": 1,
+      "description": "HBase Endpoint Coprocessor Authorization",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase Endpoint Coprocessor Authorization is enabled.",
+      "errorMessage": "HBase Endpoint Coprocessor Authorization is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 85,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HBASE']//items[name='hbase_rpc_protection']/value='privacy'",
+      "level": 2,
+      "description": "HBase Transport Encryption",
+      "service": "HBase",
+      "fatal": false,
+      "passMessage": "HBase Transport Encryption is enabled.",
+      "errorMessage": "HBase Transport Encryption is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 86,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='hadoop_secure_web_ui']/value='true'",
+      "level": 1,
+      "description": "HDFS Web UI Kerberos authentication",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS Web UI Kerberos authentication is enabled.",
+      "errorMessage": "HDFS Web UI Kerberos authentication is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 87,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//items[name='hadoop_secure_web_ui']/value='true'",
+      "level": 1,
+      "description": "YARN Web UI Kerberos authentication",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "YARN Web UI Kerberos authentication is enabled.",
+      "errorMessage": "YARN Web UI Kerberos authentication is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 88,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='dfs_umaskmode']/value[number(substring(text(),string-length(text())))<6] or not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='dfs_umaskmode'])",
+      "level": 2,
+      "description": "HDFS Umask",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS Umask does not permit world-readable permissions.",
+      "errorMessage": "HDFS Umask permits world-readable permissions.",
+      "failOnTrue": "true",
+      "score": 3,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 89,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters/services[type='KEYTRUSTEE_SERVER']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters/services[type='KEYTRUSTEE_SERVER']/roles)=4",
+      "level": 3,
+      "description": "Key Trustee Server High Availability",
+      "service": "KTS",
+      "fatal": false,
+      "passMessage": "Key Trustee is in HA configuration.",
+      "errorMessage": "Key Trustee is not in HA configuration.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "High Availability"
+      ]
+    },
+    {
+      "id": 90,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='kms_service'][value=/Security/deployment/ObjectNode/clusters/services[type='KEYTRUSTEE']/name]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters/services[type='KEYTRUSTEE_SERVER']",
+      "level": 2,
+      "description": "Key Trustee Server",
+      "service": "KTS",
+      "fatal": false,
+      "passMessage": "Key Trustee Server is configured.",
+      "errorMessage": "Key Trustee Server is not configured.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest"
+      ]
+    },
+    {
+      "id": 91,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']/roles[type='HIVESERVER2'] and not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']/roleConfigGroups[roleType='HIVESERVER2']//items[name='hiveserver2_webui_port']/value='0')",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']/roleConfigGroups[roleType='HIVESERVER2']/config/items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "HiveServer2 Web UI TLS",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "HiveServer2 Web UI TLS is enabled.",
+      "errorMessage": "HiveServer2 Web UI TLS is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 92,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']//items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "KMS TLS",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS TLS is enabled.",
+      "errorMessage": "KMS TLS is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 93,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KS_INDEXER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KS_INDEXER']//items[name='hbase_indexer_security_authentication']/value='kerberos'",
+      "level": 1,
+      "description": "KeyValue Indexer Authentication",
+      "service": "KeyValue Store Indexer",
+      "fatal": false,
+      "passMessage": "KeyValue Indexer Kerberos authentication is enabled.",
+      "errorMessage": "KeyValue Indexer Kerberos authentication is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "_comment": "Reference TSB22019-310",
+      "id": 95,
+      "ruleXPath": "/Security/deployment/ObjectNode/versionInfo/version[(number(tokenize(normalize-space(text()),'\\.')[1])>7) or (number(tokenize(normalize-space(text()),'\\.')[1])=7 and number(tokenize(normalize-space(text()),'\\.')[2])>1) or (number(tokenize(normalize-space(text()),'\\.')[1])=7 and number(tokenize(normalize-space(text()),'\\.')[2])=1 and number(tokenize(concat(normalize-space(text()),'.0.0'),'\\.')[3])>=9)]",
+      "level": 1,
+      "description": "Cloudera Manager version (7.1.9 minimum)",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "passMessage": "Cloudera Manager meets the 7.1.9+ baseline ({1}).",
+      "errorMessage": "Upgrade Cloudera Manager to 7.1.9 or newer for the supported CDP Private Cloud Base security baseline. Reported version: {1}.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "score": 20,
+      "categories": [
+        "Cloudera Manager"
+      ],
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='GATEWAY']//items[name='spark_io_encryption_enabled']/value='true' or (/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='GATEWAY']//items[name='spark-conf/spark-defaults.conf_client_config_safety_valve']/value/tokenize(tokenize(text(),'\\n')[starts-with(.,'spark.shuffle.encryption.enabled')], '=')[normalize-space(.) = 'true'])",
+      "level": 2,
+      "description": "Spark Encrypted Shuffle",
+      "service": "Spark",
+      "fatal": false,
+      "passMessage": "Spark Encrypted Shuffle is enabled.",
+      "errorMessage": "Spark Encrypted Shuffle is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 98,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']//items[name='spark_authenticate']/value='true'",
+      "level": 1,
+      "description": "Spark Authentication with a Shared Secret",
+      "service": "Spark",
+      "fatal": false,
+      "passMessage": "Spark Authentication with a Shared Secret is enabled.",
+      "errorMessage": "Spark Authentication with a Shared Secret is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 102,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//*[name='mapreduce.shuffle.ssl.enabled']/value='true' or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hdfs_hadoop_ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "YARN Encrypted Shuffle",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "YARN Encrypted Shuffle is enabled.",
+      "errorMessage": "YARN Encrypted Shuffle is disabled.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 104,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//*[name='mapreduce.job.encrypted-intermediate-data']/value='true'",
+      "level": 2,
+      "description": "MapReduce Encrypted Spills",
+      "service": "YARN",
+      "fatal": false,
+      "passMessage": "MapReduce Encrypted Spills are enabled.",
+      "errorMessage": "MapReduce Encrypted Spills are disabled.  Data written to disk during map, reduce and shuffle stages will be written unencrypted.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Ephemeral on-disk encryption"
+      ]
+    },
+    {
+      "id": 105,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.CREATE']/value!='REDACTED'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.CREATE']/value[tokenize(tokenize(text(), ' ')[1],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='kerberos_princ_name']/value/string(),'hdfs')[1]][tokenize(tokenize(text(), ' ')[2],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='dfs_permissions_supergroup']/value/string(),'supergroup')[1]]",
+      "level": 2,
+      "description": "KMS ACL restricts CREATE operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL blacklists the privileged users and groups from running CREATE operations.",
+      "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running CREATE operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 106,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.DELETE']/value!='REDACTED'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.DELETE']/value[tokenize(tokenize(text(), ' ')[1],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='kerberos_princ_name']/value/string(),'hdfs')[1]][tokenize(tokenize(text(), ' ')[2],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='dfs_permissions_supergroup']/value/string(),'supergroup')[1]]",
+      "level": 2,
+      "description": "KMS ACL restricts DELETE operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL privileged users and groups from running DELETE operations.",
+      "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running DELETE operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 107,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.ROLLOVER']/value!='REDACTED'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.ROLLOVER']/value[tokenize(tokenize(text(), ' ')[1],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='kerberos_princ_name']/value/string(),'hdfs')[1]][tokenize(tokenize(text(), ' ')[2],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='dfs_permissions_supergroup']/value/string(),'supergroup')[1]]",
+      "level": 2,
+      "description": "KMS ACL restricts ROLLOVER operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL privileged users and groups from running ROLLOVER operations.",
+      "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running ROLLOVER operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 108,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.DECRYPT_EEK']/value!='REDACTED'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.DECRYPT_EEK']/value[tokenize(tokenize(text(), ' ')[1],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='kerberos_princ_name']/value/string(),'hdfs')[1]][tokenize(tokenize(text(), ' ')[2],',')=(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='dfs_permissions_supergroup']/value/string(),'supergroup')[1]]",
+      "level": 2,
+      "description": "KMS ACL restricts DECRYPT_EEK operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL privileged users and groups from running DECRYPT_EEK operations.",
+      "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running DECRYPT_EEK operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 109,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.GET']/value!='REDACTED'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='hadoop.kms.blacklist.GET']/value='*'",
+      "level": 2,
+      "description": "KMS ACL restricts GET operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL blacklists everyone from running GET operations.",
+      "errorMessage": "KMS ACL does not blacklist everyone from running GET operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 110,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']",
+      "ruleXPath": "(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//items[name='hive_proxy_user_groups_list']/value/string(),'*')[1]='*' and (/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='hive_proxy_user_groups_list']/value/string(),'*')[1]='*'",
+      "level": 2,
+      "description": "Hive Proxy User Groups List ACL",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "Proxy User Groups ACL defined. Only users in ACL groups can access hive metastore.",
+      "errorMessage": "Proxy User Groups ACL not defined. All users can access Hive metastore.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 111,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']//items[name='enable_security']/value='true'",
+      "level": 1,
+      "description": "Kudu Secure Authentication and Encryption",
+      "service": "Kudu",
+      "fatal": false,
+      "passMessage": "Secure authentication and encryption between all Kudu clients and servers as well as between individual servers is enabled",
+      "errorMessage": "Secure authentication and encryption is disabled",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "categories": [
+        "Authentication",
+        "Wire encryption"
+      ],
+      "score": 1
+    },
+    {
+      "id": 112,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']/roleConfigGroups[roleType='KUDU_MASTER']//items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "Kudu Master Server TLS",
+      "service": "Kudu",
+      "fatal": false,
+      "passMessage": "Communication between Kudu clients and master servers is encrypted using Transport Layer Security (TLS)",
+      "errorMessage": "Communication between Kudu clients and master servers is not encrypted",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "categories": [
+        "Wire encryption"
+      ],
+      "score": 2
+    },
+    {
+      "id": 113,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']/roleConfigGroups[roleType='KUDU_TSERVER']//items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "Kudu Tablet Server TLS",
+      "service": "Kudu",
+      "fatal": false,
+      "passMessage": "Communication between Kudu clients and tablet servers is encrypted using Transport Layer Security (TLS)",
+      "errorMessage": "Communication between Kudu clients and tablet servers is not encrypted",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "categories": [
+        "Wire encryption"
+      ],
+      "score": 2
+    },
+    {
+      "id": 114,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']//items[name='zk_server_java_opts']/value[contains(text(), 'zookeeper.DigestAuthenticationProvider.superDigest')]",
+      "ruleXPath": "true()",
+      "level": 1,
+      "description": "ZooKeeper Super Digest",
+      "service": "ZooKeeper",
+      "fatal": false,
+      "passMessage": "",
+      "errorMessage": "Enables an administrator to access the znode hierarchy as a superuser and bypass ACL checks. This setting can be useful for short periods of maintenance or debugging but should not be left in place permanently as it is a security hole.",
+      "failOnTrue": "true",
+      "score": 10,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 115,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']//items[name='zk_server_java_opts']/value[contains(text(), 'zookeeper.skipACL=yes')]",
+      "ruleXPath": "true()",
+      "level": 1,
+      "description": "ZooKeeper ACL Checks Disabled",
+      "service": "ZooKeeper",
+      "fatal": false,
+      "passMessage": "",
+      "errorMessage": "The zookeeper.skipACL system parameter is set. This effectively disables all ACL checking, allowing full access to the ZooKeeper tree to all users. This setting can be useful for short periods of maintenance or debugging but should not be left in place permanently as it is a security hole.",
+      "failOnTrue": "true",
+      "score": 20,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 116,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='IMPALAD']//items[name='webserver_htpassword_password'])>=1",
+      "level": 1,
+      "description": "Impala Daemon web server authentication enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala Daemon web server is configured for password authentication.",
+      "errorMessage": "Impala Daemon web server is not configured for password authentication.",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 117,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='CATALOGSERVER']//items[name='webserver_htpassword_password'])=1",
+      "level": 1,
+      "description": "Impala Catalog Server web server authentication enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala Catalog Server web server is configured for password authentication.",
+      "errorMessage": "Impala Catalog Server web server is not configured for password authentication.",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 118,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='STATESTORE']//items[name='webserver_htpassword_password'])=1",
+      "level": 1,
+      "description": "Impala Statestore web server authentication enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala Statestore web server is configured for password authentication.",
+      "errorMessage": "Impala Statestore web server is not configured for password authentication.",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 119,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='IMPALAD']//items[name='webserver_certificate_file'])>=1",
+      "level": 2,
+      "description": "Impala Daemon webserver TLS enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala Daemon is configured with TLS encryption for web servers.",
+      "errorMessage": "Impala Daemon is not configured with TLS encryption for web servers.",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 120,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/roleConfigGroups[roleType='STATESTORE']//items[name='webserver_certificate_file'])=1",
+      "level": 2,
+      "description": "Impala Statestore webserver TLS enabled",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala Statestore is configured with TLS encryption for web servers.",
+      "errorMessage": "Impala Statestore is not configured with TLS encryption for web servers.",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 121,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']/config/items[name='ldap_url']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//config/items/value[starts-with(text(),'ldaps://')] or not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']/config/items[name='use_start_tls']/value='false')",
+      "level": 2,
+      "description": "Hue LDAPS is preferred to LDAP",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue is configured to use LDAPS.",
+      "errorMessage": "Hue is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 122,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//config/items[name='solr_enable_ldap_auth']/value='true'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']//config/items[name='solr_ldap_uri']/value[starts-with(text(),'ldaps://')] or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SOLR']/config/items[name='solr_ldap_enable_starttls']/value='true'",
+      "level": 2,
+      "description": "Solr LDAPS is preferred to LDAP",
+      "service": "Solr",
+      "fatal": false,
+      "passMessage": "Solr is configured to use LDAPS.",
+      "errorMessage": "Solr is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 123,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//config/items[name='enable_ldap_auth']/value='true'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']//config/items[name='impala_ldap_uri']/value[starts-with(text(),'ldaps://')] or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='IMPALA']/config/items[name='enable_ldap_tls']/value='true'",
+      "level": 2,
+      "description": "Impala LDAPS is preferred to LDAP",
+      "service": "Impala",
+      "fatal": false,
+      "passMessage": "Impala is configured to use LDAPS.",
+      "errorMessage": "Impala is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 124,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='hadoop_security_group_mapping']/value='org.apache.hadoop.security.LdapGroupsMapping'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='hadoop_group_mapping_ldap_url']/value[starts-with(text(),'ldaps://')] or /Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='hadoop_group_mapping_ldap_use_ssl']/value='true'",
+      "level": 2,
+      "description": "HDFS LDAPS is preferred to LDAP",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS is configured to use LDAPS. Note: Cloudera strongly recommends against using Hadoop's LdapGroupsMapping provider.",
+      "errorMessage": "HDFS is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services. Note: Cloudera strongly recommends against using Hadoop's LdapGroupsMapping provider.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 125,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//config/items[name='hiveserver2_enable_ldap_auth']/value='true'",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HIVE']//config/items[name='hiveserver2_ldap_uri']/value[starts-with(text(),'ldaps://')]",
+      "level": 2,
+      "description": "HiveServer2 LDAPS is preferred to LDAP",
+      "service": "Hive",
+      "fatal": false,
+      "passMessage": "HiveServer2 is configured to use LDAPS.",
+      "errorMessage": "HiveServer2 is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 126,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_ADMIN']//items[name='ranger.ldap.url']/value[starts-with(text(),'ldap://')]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_ADMIN']//items[name='ranger.ldap.url']/value[starts-with(text(),'ldaps://')]",
+      "level": 2,
+      "description": "Ranger Admin LDAPS is preferred to LDAP",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger Admin is configured to use LDAPS for directory connectivity.",
+      "errorMessage": "Ranger Admin should use ldaps:// for LDAP so bind credentials are protected on the network.",
+      "failOnTrue": "false",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 127,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HUE']//items[name='hue_server_hue_safety_valve' or name='hue_service_safety_valve']/value/tokenize(tokenize(text(), '\n')[starts-with(normalize-space(.),'home_dir_permissions')][last()],'=')[2][number(substring(.,4,1))<=1]",
+      "level": 1,
+      "description": "Hue home directory creation permissions",
+      "service": "Hue",
+      "fatal": false,
+      "passMessage": "Hue is creating home directories yet are set to not permit world-readable permissions: {0}",
+      "errorMessage": "Hue is creating home directories with world-readable permissions.",
+      "documentation": "https://my.cloudera.com/knowledge/Hardcoded-755-Permissions-in-HDFS-Ignores-umask-Setting-home?id=73602",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 128,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roleConfigGroups[roleType='RANGER_ADMIN']//items[name='ssl_enabled']/value='true'",
+      "level": 3,
+      "description": "Ranger Admin TLS",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger Admin TLS is enabled.",
+      "errorMessage": "Ranger Admin TLS should be enabled to protect the administrative UI and APIs.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 2,
+      "categories": [
+        "Wire encryption",
+        "Audit"
+      ]
+    },
+    {
+      "id": 129,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']",
+      "ruleXPath": "count(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='RANGER']/roles[type='RANGER_ADMIN'])>=2",
+      "level": 1,
+      "description": "Ranger Admin high availability",
+      "service": "Ranger",
+      "fatal": false,
+      "passMessage": "Ranger Admin is configured with more than one role for HA.",
+      "errorMessage": "Ranger Admin has a single instance. Add a second Ranger Admin host for high availability.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Authorization",
+        "High Availability"
+      ]
+    },
+    {
+      "id": 130,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='SPARK_YARN_HISTORY_SERVER']/config/items[name='ssl_enabled']/value='true'",
+      "level": 2,
+      "description": "Spark JobHistoryServer TLS",
+      "service": "Spark",
+      "fatal": false,
+      "passMessage": "Spark Job History Server TLS is enabled.",
+      "errorMessage": "Spark Job History Server TLS is disabled.",
+      "score": 2,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "_comment": "ZooKeeper Server-Server Mutual Authentication",
+      "id": 132,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='ZOOKEEPER']//items[name='quorum_auth_enable_sasl']/value='true'",
+      "level": 1,
+      "description": "ZooKeeper Server-Server Mutual Authentication",
+      "service": "ZooKeeper",
+      "fatal": false,
+      "passMessage": "ZooKeeper Server-Server Mutual Authentication is enabled.",
+      "errorMessage": "ZooKeeper Server-Server Mutual Authentication is disabled. For secured networks, server-to-server authentication is considered an optional security enhancement, so the capability is disabled by default. See Cloudera documentation for your CDP release.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 10,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 134,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='CDSW']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='CDSW']/roleConfigGroups[roleType='CDSW_APPLICATION']/config/items[name='cdsw.enable.tls.config']/value/text()='true'",
+      "level": 1,
+      "description": "CDSW TLS",
+      "service": "CDSW",
+      "fatal": false,
+      "passMessage": "CDSW TLS is enabled.",
+      "errorMessage": "CDSW TLS is disabled, meaning that web traffic (including user passwords) will be unencrypted as it passes over the network.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 135,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hadoop_security_authorization']/value='true'",
+      "level": 1,
+      "description": "HDFS Authorization",
+      "service": "HDFS",
+      "fatal": true,
+      "passMessage": "HDFS Authorization is configured",
+      "errorMessage": "HDFS Authorization is disabled. Service Level Authorization is the initial authorization mechanism to ensure clients connecting to a particular Hadoop service have the necessary, pre-configured, permissions and are authorized to access the given service. For example, a MapReduce cluster can use this mechanism to allow a configured list of users/groups to submit jobs.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 10,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 136,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hadoop_authorized_admin_users']/value!='*'",
+      "level": 1,
+      "description": "HDFS Authorization - Administration Groups and Users",
+      "service": "HDFS",
+      "fatal": true,
+      "passMessage": "HDFS Authorization has been configured to limit the HDFS admin users away from '*'",
+      "errorMessage": "HDFS Authorization is set so that any authenticated user can perform administration actions on HDFS (e.g. initiate a NameNode failover). Note, HDFS, Yarn and Hue at the very least should be added to the hadoop_authorized_admin_users list.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 137,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name/text()='hadoop_authorized_users']/value!='*'",
+      "level": 1,
+      "description": "HDFS Authorization - Groups and Users",
+      "service": "HDFS",
+      "fatal": true,
+      "passMessage": "HDFS Authorization has been configured to limit HDFS users away from '*'",
+      "errorMessage": "HDFS Authorization is set so that any authenticated user can access HDFS. This may be okay if other controls are in place (HDFS POSIX permissions, Ranger, etc).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Authorization"
+      ]
+    },
+    {
+      "id": 139,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//config/items[name='kms_service'][value=/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/name]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']/config/items[name='dfs_webhdfs_enabled']/value='false'",
+      "level": 2,
+      "description": "HDFS WebHDFS and Encryption",
+      "service": "HDFS",
+      "fatal": false,
+      "passMessage": "HDFS WebHDFS is disabled.",
+      "errorMessage": "HDFS WebHDFS does not work with HDFS Transparent Data Encryption",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "false",
+      "score": 1,
+      "categories": [
+        "Encryption at rest"
+      ]
+    },
+    {
+      "id": 140,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and (/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.PURGE']/value!='REDACTED' or not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.PURGE']))",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.PURGE']/value='*' or (not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.PURGE']) and (/Security/deployment/ObjectNode/versionInfo/version[(number(tokenize(text(),'\\.')[1])=5 and number(tokenize(text(),'\\.')[2])<14)]))",
+      "level": 2,
+      "description": "KMS ACL restricts PURGE operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL blacklists everyone from running PURGE operations.",
+      "errorMessage": "KMS ACL does not blacklist everyone from running PURGE operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-patch-overview.html",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 141,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE'] and (/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.UNDELETE']/value!='REDACTED' or not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.UNDELETE']))",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.UNDELETE']/value='*' or (not(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KEYTRUSTEE']/roleConfigGroups[roleType='KMS_KEYTRUSTEE']//items[name='kms-acls.xml_role_safety_valve']/value//property[name='keytrustee.kms.acl.UNDELETE']) and (/Security/deployment/ObjectNode/versionInfo/version[(number(tokenize(text(),'\\.')[1])=5 and number(tokenize(text(),'\\.')[2])<14)]))",
+      "level": 2,
+      "description": "KMS ACL restricts UNDELETE operation",
+      "service": "KMS",
+      "fatal": false,
+      "passMessage": "KMS ACL blacklists everyone from running UNDELETE operations.",
+      "errorMessage": "KMS ACL does not blacklist everyone from running UNDELETE operations.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-patch-overview.html",
+      "failOnTrue": "true",
+      "score": 1,
+      "categories": [
+        "Encryption at rest",
+        "Authorization"
+      ]
+    },
+    {
+      "id": 145,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']",
+      "ruleXPath": "(/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='KUDU']/config/items[name='user_acl']/value/string(),'*')[1]='*'",
+      "level": 2,
+      "description": "Kudu Coarse Grained Authorization",
+      "service": "Kudu",
+      "fatal": false,
+      "passMessage": "Kudu coarse-grained authorization has been configured and is not set to *. Only users named in the ACL are able to access and modify data in Kudu.",
+      "errorMessage": "Kudu coarse-grained authorization has not been configured or has been set to *. All authenticated users have permission to access and modify data in Kudu.",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "failOnTrue": "true",
+      "categories": [
+        "Authorization"
+      ],
+      "score": 1
+    },
+    {
+      "id": 148,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='SPARK_YARN_HISTORY_SERVER']/config/items[name='history_server_spnego_enabled']/value='true'",
+      "level": 2,
+      "description": "Spark JobHistoryServer SPNEGO Authentication",
+      "service": "Spark",
+      "fatal": false,
+      "passMessage": "Spark Job History Server SPNEGO Authentication is enabled.",
+      "errorMessage": "Spark Job History Server SPNEGO Authentication is disabled.",
+      "score": 2,
+      "categories": [
+        "Authentication"
+      ]
+    },
+    {
+      "id": 149,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN'] and /Security/deployment/ObjectNode/clusters[name=$clusterName][parcels[product='CDH'][stage='ACTIVATED']]/fullVersion[(number(tokenize(text(),'\\.')[1])>=7)]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YARN']//items[name='tls_ciphers']/value[text()='intermediate2018']",
+      "level": 1,
+      "description": "SSL/TLS Cipher Suite",
+      "service": "YARN",
+      "fatal": true,
+      "failOnTrue": "true",
+      "passMessage": "YARN Modern SSL/TLS Cipher Suite enabled.",
+      "errorMessage": "YARN Intermediate 2018 SSL/TLS Cipher Suite enabled.  Modern 2018 (Recommended).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 150,
+      "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS'] and /Security/deployment/ObjectNode/clusters[name=$clusterName][parcels[product='CDH'][stage='ACTIVATED']]/fullVersion[(number(tokenize(text(),'\\.')[1])>=7)]",
+      "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='HDFS']//items[name='tls_ciphers']/value[text()='intermediate2018']",
+      "level": 1,
+      "description": "SSL/TLS Cipher Suite",
+      "service": "HDFS",
+      "fatal": true,
+      "failOnTrue": "true",
+      "passMessage": "HDFS Modern SSL/TLS Cipher Suite enabled.",
+      "errorMessage": "HDFS Intermediate 2018 SSL/TLS Cipher Suite enabled.  Modern 2018 (Recommended).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "score": 1,
+      "categories": [
+        "Wire encryption"
+      ]
+    },
+    {
+      "id": 151,
+      "preConditionXPath": "/Security/deployment/ObjectNode/hosts/osType",
+      "ruleXPath": "/Security/deployment/ObjectNode/hosts[(contains(upper-case(normalize-space(string(osType))), 'RHEL') or contains(upper-case(normalize-space(string(osType))), 'REDHAT'))][normalize-space(string(osVersion)) and not(number(tokenize(normalize-space(string(osVersion)), '\\.')[1]) = (7, 8, 9))]",
+      "level": 1,
+      "description": "RHEL OS major version (7, 8, or 9)",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "failOnTrue": true,
+      "passMessage": "All RHEL hosts report a supported major OS release (7, 8, or 9).",
+      "errorMessage": "One or more RHEL hosts are not on major version 7, 8, or 9 (see host osType/osVersion in CM deployment export).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "score": 15,
+      "categories": [
+        "Operating system"
+      ]
+    },
+    {
+      "id": 152,
+      "preConditionXPath": "/Security/deployment/ObjectNode/hosts/osType",
+      "ruleXPath": "/Security/deployment/ObjectNode/hosts[(contains(upper-case(normalize-space(string(osType))), 'RHEL') or contains(upper-case(normalize-space(string(osType))), 'REDHAT'))][not(normalize-space(string(osVersion)))]",
+      "level": 2,
+      "description": "RHEL hosts report osVersion",
+      "service": "Cloudera Manager",
+      "fatal": false,
+      "failOnTrue": true,
+      "passMessage": "RHEL hosts include an osVersion in the deployment export.",
+      "errorMessage": "One or more RHEL hosts are missing osVersion in CM metadata (re-export deployment or refresh host data).",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "score": 10,
+      "categories": [
+        "Operating system"
+      ]
+    }
+  ],
+  "ruleListVersion": "cdp-private-cloud-base-7.1.9+ranger-atlas",
+  "_comment": "Ruleset aligned to CDP Private Cloud Base / CM 7.1.9 onward. Legacy CDH 5\u20136, SPARK2-only, Accumulo, and obsolete parcel CVE checks removed. Parcel product may still appear as CDH in CM exports for CDP 7.x runtime."
+}
