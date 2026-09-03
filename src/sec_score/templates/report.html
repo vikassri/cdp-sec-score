@@ -9,13 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f4f5;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0d9488;
-      --accent-soft: rgba(13, 148, 136, 0.12);
+      --text: #1b1b1b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --cloudera-orange: #F96702;
+      --cloudera-orange-dark: #D95600;
+      --cloudera-orange-soft: rgba(249, 103, 2, 0.12);
+      --cloudera-charcoal: #1B1B1B;
+      --cloudera-slate: #2A2A2A;
+      --accent: var(--cloudera-orange);
+      --accent-soft: var(--cloudera-orange-soft);
       --pass: #059669;
       --pass-bg: #ecfdf5;
       --fail: #dc2626;
@@ -23,7 +28,7 @@
       --fatal: #7c2d12;
       --fatal-bg: #fff7ed;
       --warn: #d97706;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 24px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 3px rgba(27, 27, 27, 0.06), 0 8px 28px rgba(27, 27, 27, 0.06);
       --radius: 12px;
       --radius-sm: 8px;
       --font: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -41,37 +46,63 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .masthead {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
-      color: #f8fafc;
-      padding: 2rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
-      position: relative;
-      overflow: hidden;
+    .page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--accent);
     }
-    .masthead::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(255,255,255,0.12), transparent 50%);
-      pointer-events: none;
+    .page-header-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
     }
-    .masthead-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-    .masthead h1 {
-      margin: 0 0 0.35rem;
-      font-size: clamp(1.5rem, 3vw, 1.85rem);
+    .enterprise-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent);
     }
-    .masthead .sub {
+    .page-header-product {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .page-header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .page-header-sub {
       margin: 0;
-      color: rgba(248, 250, 252, 0.75);
-      font-size: 0.9rem;
-      max-width: 42rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 44rem;
+      line-height: 1.55;
     }
-    .masthead .meta {
-      margin-top: 1rem;
-      font-size: 0.8rem;
-      color: rgba(248, 250, 252, 0.55);
+    .page-header .meta {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
       font-family: var(--mono);
     }
 
@@ -340,7 +371,7 @@
       padding: 0.1rem 0.4rem;
       border-radius: 4px;
       background: var(--accent-soft);
-      color: #0f766e;
+      color: var(--cloudera-orange-dark);
       font-weight: 600;
     }
 
@@ -394,15 +425,22 @@
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-inner">
-    <h1>{{ title }}</h1>
-    <p class="sub">Configuration security score from your Cloudera Manager deployment. Higher scores mean more controls passed; review failures (especially fatal) to prioritize remediation.</p>
-    <p class="meta">Generated {{ generated_at }}</p>
-  </div>
-</header>
-
 <div class="wrap">
+
+<header class="page-header">
+  <div class="page-header-eyebrow">
+    <span class="enterprise-badge">Enterprise</span>
+    <span class="page-header-product">Cloudera Private Cloud</span>
+  </div>
+  <h1>{{ title }}</h1>
+  <p class="page-header-sub">Configuration security assessment for your Cloudera Manager deployment. Higher scores mean more controls passed; review failures (especially fatal) to prioritize remediation.</p>
+  <p class="meta">
+    Generated {{ generated_at }}
+    {% if cm_version %} · CM {{ cm_version }}{% endif %}
+    {% if runtime_version %} · Runtime {{ runtime_version }}{% endif %}
+    · Supported Runtime 7.1.7–7.3.2
+  </p>
+</header>
 
   {% if clusters|length > 0 %}
   <section class="executive" aria-label="Summary across clusters">
@@ -443,6 +481,8 @@
           {% if c.version %}<span>{{ c.version }}</span>{% endif %}
           {% if c.deploymentTimestamp %}<span>{{ c.deploymentTimestamp }}</span>{% endif %}
           {% if c.ruleListVersion %}<span>Rules <code style="font-size:0.75rem">{{ c.ruleListVersion }}</code></span>{% endif %}
+          {% if c.cmVersion %}<span>CM <code style="font-size:0.75rem">{{ c.cmVersion }}</code></span>{% endif %}
+          {% if c.runtimeVersion %}<span>Runtime <code style="font-size:0.75rem">{{ c.runtimeVersion }}</code></span>{% endif %}
         </div>
       </div>
       <div class="score-block">

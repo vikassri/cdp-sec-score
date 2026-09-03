@@ -19,7 +19,7 @@ Open `report.html` in a browser. To refresh the screenshot for documentation, ru
 ## Features
 
 - **Rules format**: `ruleList` + optional `ruleListVersion`, per-rule fields such as `preConditionXPath`, `ruleXPath`, `score`, `failOnTrue`, `outputXPaths` (same naming as Jackson / sec-score).
-- **Bundled rules**: `src/sec_score/rules/default-rules.json` targets **CDP Private Cloud Base** with Cloudera Manager **7.1.9+** (`ruleListVersion`: `**cdp-private-cloud-base-7.1.9+ranger-atlas`**). Checks use **Apache Ranger** and **Apache Atlas** instead of legacy Sentry and Cloudera Navigator where applicable. Legacy **CDH 5 / 6–only** checks, **SPARK2**, **Accumulo**, and obsolete **parcel CVE** rules are removed; **RHEL 7 / 8 / 9** host checks remain (**ids 151–152**). Runtime parcels may still show `product: "CDH"` in CM exports for CDP 7.x—those rules are unchanged.
+- **Bundled rules**: `src/sec_score/rules/default-rules.json` targets **Cloudera Runtime 7.1.7 through 7.3.2** (`ruleListVersion`: `cdp-private-cloud-base-7.1.7-7.3.2`). **Cloudera Manager** version is read from `versionInfo.version` (e.g. `7.13.1`); **Runtime** version from cluster `fullVersion` (e.g. `7.3.1`). Rule selection uses **Runtime**; CM/Runtime compatibility is validated against the official [Cloudera Support Matrix](https://supportmatrix.cloudera.com/) (rule **95**). Product and OS catalogs are bundled from the same source. Override runtime with `--target-version` when needed.
 - **XPath engine**: [elementpath](https://github.com/sissaschool/elementpath) (XPath 2 / 3.1). Complex Saxon-only rules may behave differently than the Java + Saxon-HE tool.
 - **Cloudera Manager API**: Optionally pull deployment JSON live with `--cm-url`, `--cm-user`, and password (`--cm-password`, `CM_PASSWORD` env, or interactive prompt), matching Java `CmApiDeploymentReader` / `EXPORT_REDACTED`.
 
@@ -34,7 +34,26 @@ Host OS metadata must appear in the deployment export (`hosts` entries with `osT
 | **152** | Same host families must **declare** `osVersion` when `osType` indicates RHEL (`failOnTrue`).                                                                                     |
 
 
-`ruleListVersion` in the bundled file is `**cdp-private-cloud-base-7.1.9+ranger-atlas`**. Documentation links point mainly at **CDP Private Cloud Base 7.1.9** security overview. To refresh from upstream Java `default-rules.json`, run `scripts/migrate_rules_cdp719.py` after copying the source file in place (see script header), then reconcile any Ranger/Atlas-specific edits.
+`ruleListVersion` in the bundled file is **`cdp-private-cloud-base-7.1.7-7.3.2`**. Documentation links use validated Cloudera docs (primarily **CDP Private Cloud Base 7.3.2** topics, with rule-specific links to the [support matrix](https://supportmatrix.cloudera.com/), OS requirements, Hue permissions, Key Trustee KMS ACLs, and HDFS configuration references). Validate or repair links with:
+
+```bash
+python3 scripts/validate_rule_docs.py --fix
+```
+
+To refresh from upstream Java `default-rules.json`, run `scripts/migrate_rules.py` (version-aware; see `--list-profiles`) after copying the source file in place, then run `validate_rule_docs.py --fix` and reconcile any Ranger/Atlas-specific edits.
+
+```bash
+# List supported CDP runtime profiles
+python3 scripts/migrate_rules.py --list-profiles
+
+# Migrate for a specific runtime line
+python3 scripts/migrate_rules.py --profile 7.3.2 -i upstream-rules.json
+
+# Bundled range (default): 7.1.7 through 7.3.2
+python3 scripts/migrate_rules.py --profile 7.1.7-7.3.2
+```
+
+The legacy wrapper `scripts/migrate_rules_cdp719.py` is equivalent to `--profile 7.1.9`.
 
 ```bash
 cd sec-score-py
@@ -80,6 +99,7 @@ python3 -m sec_score.cli (-d FILE | --cm-url URL --cm-user USER) [-r rules.json]
 | `-o`, `--output-json`   | Write per-cluster results JSON.                                                    |
 | `-H`, `--output-html`   | Write HTML report.                                                                 |
 | `--customer-id`         | Optional string in JSON output.                                                    |
+| `--target-version`      | Cloudera **Runtime** version for rule selection (e.g. `7.3.1`). Default: cluster `fullVersion` in deployment export. |
 
 
 **Example — fetch from CM and score one cluster**
@@ -104,7 +124,112 @@ PYTHONPATH=src python3 -m sec_score.cli \
   -o /tmp/results.json
 ```
 
-Console entry point (after `pip install .`): `**sec-score-py**` (see `[project.scripts]` in `pyproject.toml`). From source, use `python3 -m sec_score.cli` as in the examples above.
+Console entry point (after `pip install .`): **`sec-score-py`** (see `[project.scripts]` in `pyproject.toml`). From source, use `python3 -m sec_score.cli` as in the examples above.
+
+## REST API and web UI
+
+A **FastAPI** service wraps the same assessment engine and exposes JSON results, HTML preview, and downloadable reports.
+
+### Start the server
+
+**Recommended (startup script):**
+
+```bash
+cp .env.example .env   # optional: edit SEC_SCORE_API_PORT, logging, etc.
+./start.sh             # installs deps if needed, starts API on port 8765
+./start.sh health      # wait for /api/v1/health
+```
+
+**Manual:**
+
+```bash
+pip install -r requirements.txt
+PYTHONPATH=src python -m sec_score.api
+# or after pip install .:
+sec-score-api
+```
+
+Defaults: `http://0.0.0.0:8765`. Override with env vars (or `.env` loaded by `start.sh`):
+
+| Variable | Default | Meaning |
+| -------- | ------- | ------- |
+| `SEC_SCORE_ENV` | `development` | Runtime environment label (shown in `/health`) |
+| `SEC_SCORE_API_HOST` | `0.0.0.0` | Bind address |
+| `SEC_SCORE_API_PORT` | `8765` | Port |
+| `SEC_SCORE_API_RELOAD` | `false` | Hot reload (development only) |
+| `SEC_SCORE_API_WORKERS` | `1` | Uvicorn worker processes |
+| `SEC_SCORE_REPORT_TTL_SECONDS` | `3600` | How long generated reports stay available |
+| `SEC_SCORE_CORS_ORIGINS` | `*` | Comma-separated CORS origins |
+| `SEC_SCORE_LOG_LEVEL` | `INFO` | Log level (`DEBUG`, `INFO`, `WARNING`, `ERROR`) |
+| `SEC_SCORE_LOG_FORMAT` | `text` | `text` or `json` (structured logs for SIEM) |
+
+### Web UI
+
+Open **`/`** in a browser for a form to:
+
+- Connect to **Cloudera Manager** (URL, user, password)
+- Or **upload** a deployment JSON file
+- View **summary metrics**, **inline HTML preview**, and **download** the report
+
+Interactive OpenAPI docs: **`/docs`**
+
+### API endpoints
+
+| Method | Path | Purpose |
+| ------ | ---- | ------- |
+| `GET` | `/api/v1/support-matrix` | Bundled CM ↔ Runtime compatibility data |
+| `POST` | `/api/v1/assess` | Run assessment (JSON body: `deployment` **or** `cm` credentials) |
+| `POST` | `/api/v1/assess/file` | Run assessment from uploaded deployment JSON (multipart) |
+| `GET` | `/api/v1/reports/{id}` | HTML report preview |
+| `GET` | `/api/v1/reports/{id}/download` | Download HTML report attachment |
+| `GET` | `/api/v1/reports/{id}/results` | JSON results for a stored report |
+
+**Example — assess from CM**
+
+```bash
+curl -s -X POST http://localhost:8765/api/v1/assess \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "cm": {
+      "cm_url": "https://cm.example.com:7183",
+      "cm_user": "admin",
+      "cm_password": "secret",
+      "cm_insecure": true,
+      "cm_api_version": "v57"
+    },
+    "target_version": "7.3.1"
+  }' | jq .
+```
+
+Response includes `report_id`, `clusters`, `overall`, `preview_url`, `download_url`, and `results_url`.
+
+**Example — assess from local JSON**
+
+```bash
+curl -s -X POST http://localhost:8765/api/v1/assess \
+  -H 'Content-Type: application/json' \
+  -d @- <<EOF
+{
+  "deployment": $(cat deployment.json),
+  "target_version": "7.3.1"
+}
+EOF
+```
+
+**Example — upload file**
+
+```bash
+curl -s -X POST http://localhost:8765/api/v1/assess/file \
+  -F deployment_file=@deployment.json \
+  -F target_version=7.3.1
+```
+
+**Download report**
+
+```bash
+curl -OJ "http://localhost:8765/api/v1/reports/{report_id}/download"
+```
+
 
 ## Updating and extending rules
 
@@ -121,6 +246,8 @@ Rules live in a single JSON object with top-level keys `ruleList` (array of rule
 | `failOnTrue`                                                                                                             | When `true`, **pass** means the XPath evaluates **false** (useful for “must not be weak” checks).                                  |
 | `score`                                                                                                                  | Points at stake (integer or string coerced to int).                                                                                |
 | `level`, `fatal`, `description`, `service`, `passMessage`, `errorMessage`, `documentation`, `categories`, `outputXPaths` | Metadata and messaging for HTML/JSON output.                                                                                       |
+| `minRuntimeVersion`, `maxRuntimeVersion`                                                                                 | Optional semver gates on **Cloudera Runtime**; rule runs only when detected (or `--target-version`) runtime is within range.       |
+| `minCmVersion`, `maxCmVersion`                                                                                           | Legacy aliases for runtime gates (kept for backward compatibility).                                                            |
 
 
 ### XPath context
@@ -144,7 +271,7 @@ Rules live in a single JSON object with top-level keys `ruleList` (array of rule
   `/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='YOURTYPE']`
 3. Implement `**ruleXPath`** against actual CM export field names (service-wide `config.items` vs role `roleConfigGroups`).
 4. Set `**score**`, `**categories**`, and messages so operators know how to remediate.
-5. Optionally add a row to **migrate** scripts under `scripts/` if you maintain a fork of upstream Java rules—see `migrate_rules_cdp719.py`.
+5. Optionally add a row to **migrate** scripts under `scripts/` if you maintain a fork of upstream Java rules—see `migrate_rules.py`.
 
 ### Template changes
 
@@ -154,6 +281,8 @@ Rules live in a single JSON object with top-level keys `ruleList` (array of rule
 
 ```text
 src/sec_score/
+  config.py           # Environment-based settings
+  logging_config.py   # Structured text/JSON logging
   cli.py              # CLI
   cm_fetch.py         # CM REST: deployment?view=EXPORT_REDACTED
   engine.py           # XML build, xpath loop
@@ -161,9 +290,24 @@ src/sec_score/
   xml_fix.py          # CM export sanitization (ported)
   models.py           # Rule / Result / ResultsSummary
   html_report.py      # Jinja2 HTML
-  templates/          # report template
+  api/                # FastAPI service (preview + download)
+    app.py            # App factory + sec-score-api entry point
+    routes.py         # REST endpoints
+    middleware.py     # Request ID + access logging
+    exceptions.py     # Consistent JSON error responses
+    schemas.py        # Pydantic request/response models
+    service.py        # Assessment orchestration
+    store.py          # In-memory report cache (TTL)
+start.sh              # Install deps + start API (loads .env)
+.env.example          # Configuration template
+  templates/          # report + api_index.html web UI
   rules/
-    default-rules.json  # CDP CM 7.1.9+ ruleset; Ranger/Atlas/Knox (see ruleListVersion)
+    default-rules.json  # CDP CM 7.1.7–7.3.2 ruleset; Ranger/Atlas/Knox (see ruleListVersion)
+    version.py          # Runtime/CM version parse, rule filtering
+    support_matrix.py   # Official catalog from supportmatrix.cloudera.com + CM↔Runtime pairs
+  compatibility.py    # Support-matrix check (rule 95)
+  assets/
+    cloudera-logo.png   # Embedded in HTML report masthead
 ```
 
 ## Result
@@ -174,7 +318,7 @@ Screenshot of the generated HTML report (`report.html`):
 
 ## Upstream
 
-Java sec-score: same workspace under `Cloudera-Sec/sec-score`. The bundled JSON here is **not** a verbatim copy; it is migrated for CDP with `scripts/migrate_rules_cdp719.py`. Refresh from upstream if needed, then re-run the script and re-validate against your clusters.
+Java sec-score: same workspace under `Cloudera-Sec/sec-score`. The bundled JSON here is **not** a verbatim copy; it is migrated for CDP with `scripts/migrate_rules.py`. Refresh from upstream if needed, then re-run the script, run `python3 scripts/validate_rule_docs.py --fix`, and re-validate against your clusters.
 
 ## License
 

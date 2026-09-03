@@ -10,7 +10,7 @@
       "fatal": true,
       "passMessage": "HDFS Kerberos is configured",
       "errorMessage": "Cluster's HDFS is not secured.  Any host with network access to the cluster can compromise all data within the cluster.  Including access, manipulation and deletion.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 100,
       "categories": [
         "Authentication"
@@ -25,7 +25,7 @@
       "fatal": true,
       "passMessage": "Agent TLS is configured",
       "errorMessage": "Agent TLS is not configured.  Transport Layer Security encrypts the communication between Cloudera Manager and the Cloudera Manager Agents.  Sensitive login information is transferred to nodes and should be encrypted.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/topics/cm-security-guide-ssl-certs.html",
       "score": 50,
       "categories": [
         "Wire encryption"
@@ -40,7 +40,7 @@
       "fatal": true,
       "passMessage": "TLS Authentication of Agents to Server is configured",
       "errorMessage": "TLS Authentication of Agents to Server is not configured.  This configuration of Transport Layer Security prevents rogue hosts from being added to the cluster.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 3,
       "categories": [
         "Authentication"
@@ -56,7 +56,7 @@
       "fatal": false,
       "passMessage": "Hue is configured to use TLS",
       "errorMessage": "Hue is not configured for TLS (HTTPS).  Login credentials can be observed on the network in addition to data returned as results from queries.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -76,7 +76,8 @@
       "score": 2,
       "categories": [
         "miscellaneous"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security.html"
     },
     {
       "id": 7,
@@ -88,7 +89,7 @@
       "fatal": false,
       "passMessage": "Impala is configured with disk spill encryption.",
       "errorMessage": "Impala is not configured for disk spill encryption.  Temporary data for Impala queries that does not fit in memory will be written unencrypted to disk.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-navigator-encrypt/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -105,7 +106,7 @@
       "fatal": false,
       "passMessage": "HDFS KMS is configured.",
       "errorMessage": "HDFS KMS is not configured.  The HDFS Key Management Service provides a scalable and robust key management platform, and is required for providing encryption at rest in HDFS.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-at-rest/topics/cm-security-configure-cdp-services-for-hdfs-encryption.html",
       "failOnTrue": "false",
       "score": 40,
       "categories": [
@@ -122,7 +123,7 @@
       "fatal": false,
       "passMessage": "Solr references the Ranger service for authorization and auditing.",
       "errorMessage": "Solr is not configured to use Apache Ranger. Ranger provides centralized authorization and audit for Solr and other CDP services.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 10,
       "categories": [
@@ -139,7 +140,7 @@
       "fatal": false,
       "passMessage": "Kafka references the Ranger service for authorization and auditing.",
       "errorMessage": "Kafka is not configured to use Apache Ranger. Ranger provides centralized authorization and audit for Kafka in CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 10,
       "categories": [
@@ -155,7 +156,7 @@
       "fatal": false,
       "passMessage": "Apache Atlas is installed alongside HDFS.",
       "errorMessage": "Apache Atlas is not installed. Atlas replaces Cloudera Navigator for metadata, classification, and lineage in CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 40,
       "categories": [
@@ -173,7 +174,7 @@
       "fatal": false,
       "passMessage": "CM uses LDAPS rather than LDAP.",
       "errorMessage": "Cloudera Manager is configured to use LDAP rather than LDAPS.  Login credentials can be observed on the network between Cloudera Manager and the LDAP server.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/topics/cm-security-guide-ssl-certs.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -195,7 +196,8 @@
       "score": 5,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 14,
@@ -206,7 +208,7 @@
       "fatal": false,
       "passMessage": "Cloudera Manager admin console protected through TLS",
       "errorMessage": "Cloudera Manager is not configured to apply TLS for the admin console.  Login credentials and data can be observed on the network between a web browser and Cloudera Manager.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/topics/cm-security-guide-ssl-certs.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -223,7 +225,7 @@
       "fatal": false,
       "passMessage": "Solr has a Ranger audit HDFS destination configured.",
       "errorMessage": "Solr is missing a Ranger audit HDFS destination (ranger_audit_hdfs_dir). Ranger audits should be persisted for Solr.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -240,7 +242,7 @@
       "fatal": false,
       "passMessage": "YARN Admin ACLs are enabled.",
       "errorMessage": "YARN Admin ACLs are disabled.  Any user can cancel or affect YARN jobs submitted by other users.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "true",
       "score": 1,
       "categories": [
@@ -257,7 +259,7 @@
       "fatal": true,
       "passMessage": "KMS Kerberos authentication is enabled.",
       "errorMessage": "KMS Kerberos authentication is disabled.  This allows insecure authentication to the KMS",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 10,
       "categories": [
@@ -275,7 +277,7 @@
       "fatal": false,
       "passMessage": "HDFS encrypted data transport is enabled.",
       "errorMessage": "HDFS encrypted data transport is disabled.  Data transferred between HDFS Datanodes will be observable on the network.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -292,7 +294,7 @@
       "fatal": false,
       "passMessage": "Hadoop RPC Protection is enabled.",
       "errorMessage": "Hadoop RPC Protection is disabled.  HDFS issues commands between different roles through Remote Procedure Calls.  This configuration works with HDFS encrypted data transport to protect data transferred between Datanode roles.",
-      "documentation": "https://docs.cloudera.com/runtime/latest/scaling-namespaces/topics/hdfs-distcp-configure-rpc-protection.html",
+      "documentation": "https://docs.cloudera.com/runtime/7.3.2/scaling-namespaces/topics/hdfs-distcp-configure-rpc-protection.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -326,7 +328,7 @@
       "fatal": false,
       "passMessage": "HDFS is configured to use the Ranger service (HDFS Ranger plugin dependency).",
       "errorMessage": "HDFS is not wired to Apache Ranger. Enable the Ranger HDFS plugin in Cloudera Manager so HDFS honors Ranger policies consistently.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -347,7 +349,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 23,
@@ -363,7 +366,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 24,
@@ -375,7 +379,7 @@
       "fatal": false,
       "passMessage": "HDFS HTTPFS TLS enabled.",
       "errorMessage": "HDFS HTTPFS TLS disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -396,7 +400,8 @@
       "score": 1,
       "categories": [
         "Authorization"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html"
     },
     {
       "id": 26,
@@ -408,7 +413,7 @@
       "fatal": false,
       "passMessage": "HDFS has TLS turned on for web consoles and encrypted shuffle",
       "errorMessage": "HDFS does not have TLS turned on for web consoles or encrypted shuffle",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -424,7 +429,7 @@
       "fatal": false,
       "passMessage": "HBase has TLS turned on for web consoles",
       "errorMessage": "HBase does not have TLS turned on for web consoles",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -440,7 +445,7 @@
       "fatal": false,
       "passMessage": "HBase has TLS turned on for the Rest Server",
       "errorMessage": "HBase does not have TLS turned on for the Rest Server",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -456,7 +461,7 @@
       "fatal": false,
       "passMessage": "HBase has authentication turned on for the Rest Server",
       "errorMessage": "HBase does not have authentication turned on for the Rest Server",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 2,
       "categories": [
         "Authentication"
@@ -472,7 +477,7 @@
       "fatal": false,
       "passMessage": "HBase has TLS turned on for the Thrift Server",
       "errorMessage": "HBase does not have TLS turned on for the Thrift Server",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -488,7 +493,7 @@
       "fatal": false,
       "passMessage": "HBase has authentication turned on for the Thrift Server",
       "errorMessage": "HBase does not have authentication turned on for the Thrift Server",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 2,
       "categories": [
         "Authentication"
@@ -504,7 +509,7 @@
       "fatal": false,
       "passMessage": "HDFS NFS Gateway is not enabled.",
       "errorMessage": "HDFS NFS Gateway relies on local user ids on a client as well as the NFSv3 protocol.  This is a security risk and should be disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "true",
       "score": 1,
       "categories": [
@@ -521,7 +526,7 @@
       "fatal": false,
       "passMessage": "Impala audit event logging is enabled.",
       "errorMessage": "Impala audit event logging is disabled. Enable audit events so access and workload activity are captured (often consumed via Ranger and operational logging).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -539,7 +544,7 @@
       "fatal": false,
       "passMessage": "Ranger Admin has an authentication method configured: {0}",
       "errorMessage": "Ranger Admin is missing a configured authentication method. Set Ranger Admin authentication (for example LDAP or Kerberos) in Cloudera Manager.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -556,7 +561,7 @@
       "fatal": false,
       "passMessage": "Hive is configured to use Apache Ranger.",
       "errorMessage": "Hive is not configured to use Apache Ranger.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -573,7 +578,7 @@
       "fatal": false,
       "passMessage": "Hive impersonation is disabled.",
       "errorMessage": "Hive impersonation should be disabled when using Ranger for SQL authorization to avoid bypassing fine-grained policies.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -590,7 +595,7 @@
       "fatal": false,
       "passMessage": "Impala is configured to use Apache Ranger.",
       "errorMessage": "Impala is not configured to use Apache Ranger.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -607,7 +612,7 @@
       "failOnTrue": false,
       "passMessage": "Cloudera Manager is configured to authenticate against LDAP.",
       "errorMessage": "Cloudera Manager should be configured to authenticate against LDAP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 5,
       "categories": [
         "Authentication"
@@ -624,7 +629,7 @@
       "failOnTrue": false,
       "passMessage": "Atlas is configured to use Ranger (plugin/authorization dependency).",
       "errorMessage": "Atlas should reference the Ranger service in Cloudera Manager so metadata authorization aligns with CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 2,
       "categories": [
         "Authentication"
@@ -640,7 +645,7 @@
       "fatal": false,
       "passMessage": "Solr is configured for Kerberos authentication.",
       "errorMessage": "Solr does not have authentication enabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "score": 50,
       "categories": [
@@ -657,7 +662,7 @@
       "fatal": false,
       "passMessage": "Solr is configured with a Ranger audit HDFS destination.",
       "errorMessage": "Solr should define ranger_audit_hdfs_dir so Ranger audit records for Solr can be persisted reliably.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -674,7 +679,7 @@
       "fatal": false,
       "passMessage": "Ozone references the Ranger service.",
       "errorMessage": "Ozone should use Apache Ranger for authorization when Ranger is deployed.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -691,7 +696,7 @@
       "fatal": false,
       "passMessage": "HBase references the Ranger service.",
       "errorMessage": "HBase should use Apache Ranger for authorization in secure CDP clusters.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -708,7 +713,7 @@
       "fatal": false,
       "passMessage": "Kafka references the Ranger service.",
       "errorMessage": "Kafka should use Apache Ranger for authorization when Ranger is deployed in the cluster.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -725,7 +730,7 @@
       "fatal": false,
       "passMessage": "Impala is configured to publish metadata to Atlas.",
       "errorMessage": "Impala should reference Apache Atlas for metadata and lineage (Navigator replacement in CDP).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -743,7 +748,7 @@
       "fatal": false,
       "passMessage": "Hive is configured to publish metadata to Atlas.",
       "errorMessage": "Hive should reference Apache Atlas for metadata and lineage (Navigator replacement in CDP).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -761,7 +766,7 @@
       "fatal": false,
       "passMessage": "Activity Monitor Debug Web UI is disabled.",
       "errorMessage": "Activity Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-how-to-guides/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -778,7 +783,7 @@
       "fatal": false,
       "passMessage": "Event Server Debug Web UI is disabled.",
       "errorMessage": "Event Server Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-how-to-guides/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -795,7 +800,7 @@
       "fatal": false,
       "passMessage": "Host Monitor Debug Web UI is disabled.",
       "errorMessage": "Host Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-how-to-guides/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -812,7 +817,7 @@
       "fatal": false,
       "passMessage": "Ranger UserSync LDAP URL uses LDAPS.",
       "errorMessage": "Ranger UserSync should use ldaps:// for LDAP connections when UserSync is enabled so credentials are not exposed on the wire.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -830,7 +835,7 @@
       "fatal": false,
       "passMessage": "Reports Manager Debug Web UI is disabled.",
       "errorMessage": "Reports Manager Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-how-to-guides/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -847,7 +852,7 @@
       "fatal": false,
       "passMessage": "Service Monitor Debug Web UI is disabled.",
       "errorMessage": "Service Monitor Debug Web UI will allow access to debug information without authentication.  The interface should be disabled to prevent unauthorized access.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-how-to-guides/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -864,7 +869,7 @@
       "fatal": false,
       "passMessage": "Hue is configured to use external authentication.",
       "errorMessage": "Hue is not configured to use external authentication.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -881,7 +886,7 @@
       "fatal": false,
       "passMessage": "Cloudera Manager has LDAP user groups configured",
       "errorMessage": "Cloudera Manager has no LDAP user groups. Any authenticated users will have read-only access to CM.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -898,7 +903,7 @@
       "fatal": false,
       "passMessage": "Cloudera Manager has a Key Admin User Group configured {0}",
       "errorMessage": "Cloudera Manager has no Key Admin user groups.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -915,7 +920,7 @@
       "fatal": false,
       "passMessage": "Additional Auth to Local Rules are configured.",
       "errorMessage": "Additional Auth to Local Rules should be configured to ensure that cluster principals are isolated from other clusters.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -932,7 +937,7 @@
       "fatal": false,
       "passMessage": "Atlas Server TLS is enabled.",
       "errorMessage": "Atlas Server TLS is not enabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -948,7 +953,7 @@
       "fatal": false,
       "passMessage": "Apache Ranger is installed.",
       "errorMessage": "Apache Ranger is not installed. Ranger replaces Sentry for authorization in CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 5,
       "categories": [
@@ -965,7 +970,7 @@
       "fatal": false,
       "passMessage": "Hue references Atlas and/or Ranger for governance in CDP.",
       "errorMessage": "Hue should reference Apache Atlas and/or Ranger for metadata and authorization in CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -982,7 +987,7 @@
       "fatal": false,
       "passMessage": "YARN Admin ACL has been changed from the default * to: '{0}'",
       "errorMessage": "YARN Admin ACL has not been changed from *.  Any user can cancel or affect YARN jobs submitted by other users.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -999,7 +1004,7 @@
       "fatal": false,
       "passMessage": "HiveServer2 is configured for TLS encryption.",
       "errorMessage": "HiveServer2 is not configured for TLS encryption.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1016,7 +1021,7 @@
       "fatal": true,
       "passMessage": "Zookeeper Security is enabled.",
       "errorMessage": "Zookeeper Security is not enabled",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1033,7 +1038,7 @@
       "fatal": true,
       "passMessage": "Kafka Kerberos Authentication is enabled.",
       "errorMessage": "Kafka Kerberos Authentication is not enabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "score": 50,
       "categories": [
@@ -1050,7 +1055,7 @@
       "fatal": true,
       "passMessage": "HBase Kerberos authentication is enabled.",
       "errorMessage": "HBase Kerberos authentication is not enabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "score": 50,
       "categories": [
@@ -1067,7 +1072,7 @@
       "fatal": false,
       "passMessage": "Kafka Inter-broker Protocol is correctly set",
       "errorMessage": "Kafka Inter-broker Protocol should be set to inferred, SASL_PLAINTEXT, SASL_SSL.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1085,7 +1090,7 @@
       "fatal": false,
       "passMessage": "Kafka does not have any unsecured listeners.",
       "errorMessage": "Kafka has the following unsecured listeners: {0}",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "true",
       "score": 2,
       "categories": [
@@ -1102,7 +1107,7 @@
       "fatal": false,
       "passMessage": "Oozie TLS is configured.",
       "errorMessage": "Oozie TLS is not configured.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1119,7 +1124,7 @@
       "fatal": false,
       "passMessage": "Oozie authorization is configured.",
       "errorMessage": "Oozie authorization is not configured.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1136,7 +1141,7 @@
       "fatal": false,
       "passMessage": "Solr is configured to use TLS",
       "errorMessage": "Solr is not configured for TLS (HTTPS)",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -1152,7 +1157,7 @@
       "fatal": false,
       "passMessage": "Impala is configured with TLS encryption for client connections.",
       "errorMessage": "Impala is not configured with TLS encryption for client connections.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1169,7 +1174,7 @@
       "fatal": false,
       "passMessage": "Impala is configured with TLS encryption for web servers.",
       "errorMessage": "Impala is not configured with TLS encryption for web servers.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1190,7 +1195,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html"
     },
     {
       "id": 74,
@@ -1206,7 +1212,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html"
     },
     {
       "id": 75,
@@ -1222,7 +1229,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html"
     },
     {
       "id": 76,
@@ -1234,7 +1242,7 @@
       "fatal": false,
       "passMessage": "Hue is configured as a TLS client.",
       "errorMessage": "Hue is not configured as a TLS client.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -1251,7 +1259,7 @@
       "fatal": false,
       "passMessage": "HBase Atlas hook is enabled.",
       "errorMessage": "HBase Atlas hook should be enabled so metadata flows to Apache Atlas when Atlas is deployed.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": false,
       "score": 1,
       "categories": [
@@ -1269,7 +1277,7 @@
       "fatal": false,
       "passMessage": "YARN references Apache Ranger (queue ACLs via Ranger in CDP).",
       "errorMessage": "YARN should reference Apache Ranger when Ranger is deployed for consistent queue and workload access policies.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": false,
       "score": 1,
       "categories": [
@@ -1286,7 +1294,7 @@
       "fatal": false,
       "passMessage": "Ranger is configured with a Solr service for audit indexing.",
       "errorMessage": "Ranger should reference the Solr service used for audit events in CDP.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1303,7 +1311,7 @@
       "fatal": false,
       "passMessage": "Schema Registry references Apache Ranger.",
       "errorMessage": "Schema Registry should reference Apache Ranger when Ranger is deployed (Kafka ecosystem policies).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": false,
       "score": 1,
       "categories": [
@@ -1321,7 +1329,7 @@
       "fatal": false,
       "passMessage": "Hue references Apache Atlas for metadata and lineage.",
       "errorMessage": "Hue should reference Apache Atlas where Atlas is installed (Navigator replacement).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-auditing/index.html",
       "failOnTrue": false,
       "score": 1,
       "categories": [
@@ -1338,7 +1346,7 @@
       "fatal": false,
       "passMessage": "HBase Supergroup is configured.",
       "errorMessage": "HBase Supergroup is not configured.  Grants can only be done from the superuser account.  This is an insecure practice as grants are not attached to a user.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 1,
       "categories": [
         "Authorization"
@@ -1354,7 +1362,7 @@
       "fatal": false,
       "passMessage": "HBase Authorization is enabled.",
       "errorMessage": "HBase Authorization is not enabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 1,
       "categories": [
         "Authorization"
@@ -1370,7 +1378,7 @@
       "fatal": false,
       "passMessage": "HBase Endpoint Coprocessor Authorization is enabled.",
       "errorMessage": "HBase Endpoint Coprocessor Authorization is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 1,
       "categories": [
         "Authorization"
@@ -1386,7 +1394,7 @@
       "fatal": false,
       "passMessage": "HBase Transport Encryption is enabled.",
       "errorMessage": "HBase Transport Encryption is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -1402,7 +1410,7 @@
       "fatal": false,
       "passMessage": "HDFS Web UI Kerberos authentication is enabled.",
       "errorMessage": "HDFS Web UI Kerberos authentication is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 1,
       "categories": [
         "Authentication"
@@ -1418,7 +1426,7 @@
       "fatal": false,
       "passMessage": "YARN Web UI Kerberos authentication is enabled.",
       "errorMessage": "YARN Web UI Kerberos authentication is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 1,
       "categories": [
         "Authentication"
@@ -1438,7 +1446,8 @@
       "score": 3,
       "categories": [
         "Authorization"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html"
     },
     {
       "id": 89,
@@ -1450,7 +1459,7 @@
       "fatal": false,
       "passMessage": "Key Trustee is in HA configuration.",
       "errorMessage": "Key Trustee is not in HA configuration.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-at-rest/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1468,7 +1477,7 @@
       "fatal": false,
       "passMessage": "Key Trustee Server is configured.",
       "errorMessage": "Key Trustee Server is not configured.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-at-rest/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1485,7 +1494,7 @@
       "fatal": false,
       "passMessage": "HiveServer2 Web UI TLS is enabled.",
       "errorMessage": "HiveServer2 Web UI TLS is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -1501,7 +1510,7 @@
       "fatal": false,
       "passMessage": "KMS TLS is enabled.",
       "errorMessage": "KMS TLS is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "score": 2,
       "categories": [
         "Wire encryption"
@@ -1517,7 +1526,7 @@
       "fatal": false,
       "passMessage": "KeyValue Indexer Kerberos authentication is enabled.",
       "errorMessage": "KeyValue Indexer Kerberos authentication is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 1,
       "categories": [
         "Authentication"
@@ -1526,18 +1535,22 @@
     {
       "_comment": "Reference TSB22019-310",
       "id": 95,
-      "ruleXPath": "/Security/deployment/ObjectNode/versionInfo/version[(number(tokenize(normalize-space(text()),'\\.')[1])>7) or (number(tokenize(normalize-space(text()),'\\.')[1])=7 and number(tokenize(normalize-space(text()),'\\.')[2])>1) or (number(tokenize(normalize-space(text()),'\\.')[1])=7 and number(tokenize(normalize-space(text()),'\\.')[2])=1 and number(tokenize(concat(normalize-space(text()),'.0.0'),'\\.')[3])>=9)]",
+      "ruleXPath": "true()",
       "level": 1,
-      "description": "Cloudera Manager version (7.1.9 minimum)",
+      "description": "Cloudera Manager / Runtime compatibility (support matrix)",
       "service": "Cloudera Manager",
       "fatal": false,
-      "passMessage": "Cloudera Manager meets the 7.1.9+ baseline ({1}).",
-      "errorMessage": "Upgrade Cloudera Manager to 7.1.9 or newer for the supported CDP Private Cloud Base security baseline. Reported version: {1}.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "passMessage": "Cloudera Manager supports the cluster runtime per the official support matrix.",
+      "errorMessage": "Cloudera Manager may not support this Cloudera Runtime version. See the Cloudera Manager support matrix.",
+      "documentation": "https://supportmatrix.cloudera.com/",
       "score": 20,
       "categories": [
-        "Cloudera Manager"
-      ],
+        "Cloudera Manager",
+        "Compatibility"
+      ]
+    },
+    {
+      "id": 94,
       "preConditionXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']",
       "ruleXPath": "/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='GATEWAY']//items[name='spark_io_encryption_enabled']/value='true' or (/Security/deployment/ObjectNode/clusters[name=$clusterName]/services[type='SPARK_ON_YARN']/roleConfigGroups[roleType='GATEWAY']//items[name='spark-conf/spark-defaults.conf_client_config_safety_valve']/value/tokenize(tokenize(text(),'\\n')[starts-with(.,'spark.shuffle.encryption.enabled')], '=')[normalize-space(.) = 'true'])",
       "level": 2,
@@ -1546,7 +1559,7 @@
       "fatal": false,
       "passMessage": "Spark Encrypted Shuffle is enabled.",
       "errorMessage": "Spark Encrypted Shuffle is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -1562,7 +1575,7 @@
       "fatal": false,
       "passMessage": "Spark Authentication with a Shared Secret is enabled.",
       "errorMessage": "Spark Authentication with a Shared Secret is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 1,
       "categories": [
         "Authentication"
@@ -1578,7 +1591,7 @@
       "fatal": false,
       "passMessage": "YARN Encrypted Shuffle is enabled.",
       "errorMessage": "YARN Encrypted Shuffle is disabled.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -1594,7 +1607,7 @@
       "fatal": false,
       "passMessage": "MapReduce Encrypted Spills are enabled.",
       "errorMessage": "MapReduce Encrypted Spills are disabled.  Data written to disk during map, reduce and shuffle stages will be written unencrypted.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-navigator-encrypt/index.html",
       "score": 1,
       "categories": [
         "Ephemeral on-disk encryption"
@@ -1610,7 +1623,7 @@
       "fatal": false,
       "passMessage": "KMS ACL blacklists the privileged users and groups from running CREATE operations.",
       "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running CREATE operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1628,7 +1641,7 @@
       "fatal": false,
       "passMessage": "KMS ACL privileged users and groups from running DELETE operations.",
       "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running DELETE operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1646,7 +1659,7 @@
       "fatal": false,
       "passMessage": "KMS ACL privileged users and groups from running ROLLOVER operations.",
       "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running ROLLOVER operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1664,7 +1677,7 @@
       "fatal": false,
       "passMessage": "KMS ACL privileged users and groups from running DECRYPT_EEK operations.",
       "errorMessage": "KMS ACL does not blacklist dfs.permissions.superusergroup user (default: hdfs) and the dfs.cluster.administrators group (default: supergroup) from running DECRYPT_EEK operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1682,7 +1695,7 @@
       "fatal": false,
       "passMessage": "KMS ACL blacklists everyone from running GET operations.",
       "errorMessage": "KMS ACL does not blacklist everyone from running GET operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-kms/index.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -1700,7 +1713,7 @@
       "fatal": false,
       "passMessage": "Proxy User Groups ACL defined. Only users in ACL groups can access hive metastore.",
       "errorMessage": "Proxy User Groups ACL not defined. All users can access Hive metastore.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "failOnTrue": "true",
       "score": 1,
       "categories": [
@@ -1717,7 +1730,7 @@
       "fatal": false,
       "passMessage": "Secure authentication and encryption between all Kudu clients and servers as well as between individual servers is enabled",
       "errorMessage": "Secure authentication and encryption is disabled",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "failOnTrue": "false",
       "categories": [
         "Authentication",
@@ -1735,7 +1748,7 @@
       "fatal": false,
       "passMessage": "Communication between Kudu clients and master servers is encrypted using Transport Layer Security (TLS)",
       "errorMessage": "Communication between Kudu clients and master servers is not encrypted",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "categories": [
         "Wire encryption"
@@ -1752,7 +1765,7 @@
       "fatal": false,
       "passMessage": "Communication between Kudu clients and tablet servers is encrypted using Transport Layer Security (TLS)",
       "errorMessage": "Communication between Kudu clients and tablet servers is not encrypted",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "failOnTrue": "false",
       "categories": [
         "Wire encryption"
@@ -1773,7 +1786,8 @@
       "score": 10,
       "categories": [
         "Authorization"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html"
     },
     {
       "id": 115,
@@ -1789,7 +1803,8 @@
       "score": 20,
       "categories": [
         "Authorization"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html"
     },
     {
       "id": 116,
@@ -1805,7 +1820,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 117,
@@ -1821,7 +1837,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 118,
@@ -1837,7 +1854,8 @@
       "score": 1,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 119,
@@ -1853,7 +1871,8 @@
       "score": 2,
       "categories": [
         "Wire encryption"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html"
     },
     {
       "id": 120,
@@ -1869,7 +1888,8 @@
       "score": 2,
       "categories": [
         "Wire encryption"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html"
     },
     {
       "id": 121,
@@ -1882,7 +1902,7 @@
       "passMessage": "Hue is configured to use LDAPS.",
       "errorMessage": "Hue is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/index.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1900,7 +1920,7 @@
       "passMessage": "Solr is configured to use LDAPS.",
       "errorMessage": "Solr is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1918,7 +1938,7 @@
       "passMessage": "Impala is configured to use LDAPS.",
       "errorMessage": "Impala is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1936,7 +1956,7 @@
       "passMessage": "HDFS is configured to use LDAPS. Note: Cloudera strongly recommends against using Hadoop's LdapGroupsMapping provider.",
       "errorMessage": "HDFS is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services. Note: Cloudera strongly recommends against using Hadoop's LdapGroupsMapping provider.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1954,7 +1974,7 @@
       "passMessage": "HiveServer2 is configured to use LDAPS.",
       "errorMessage": "HiveServer2 is not configured to use LDAPS. Authentication requests, including passwords can be observed on the network for these services.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hive/index.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1972,7 +1992,7 @@
       "passMessage": "Ranger Admin is configured to use LDAPS for directory connectivity.",
       "errorMessage": "Ranger Admin should use ldaps:// for LDAP so bind credentials are protected on the network.",
       "failOnTrue": "false",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "score": 2,
       "categories": [
         "Wire encryption",
@@ -1989,7 +2009,7 @@
       "fatal": false,
       "passMessage": "Hue is creating home directories yet are set to not permit world-readable permissions: {0}",
       "errorMessage": "Hue is creating home directories with world-readable permissions.",
-      "documentation": "https://my.cloudera.com/knowledge/Hardcoded-755-Permissions-in-HDFS-Ignores-umask-Setting-home?id=73602",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/securing-hue/topics/hue-change-user-directory-permissions.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -2006,7 +2026,7 @@
       "fatal": false,
       "passMessage": "Ranger Admin TLS is enabled.",
       "errorMessage": "Ranger Admin TLS should be enabled to protect the administrative UI and APIs.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 2,
       "categories": [
@@ -2024,7 +2044,7 @@
       "fatal": false,
       "passMessage": "Ranger Admin is configured with more than one role for HA.",
       "errorMessage": "Ranger Admin has a single instance. Add a second Ranger Admin host for high availability.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security-ranger.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -2045,7 +2065,8 @@
       "score": 2,
       "categories": [
         "Wire encryption"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html"
     },
     {
       "_comment": "ZooKeeper Server-Server Mutual Authentication",
@@ -2058,7 +2079,7 @@
       "fatal": false,
       "passMessage": "ZooKeeper Server-Server Mutual Authentication is enabled.",
       "errorMessage": "ZooKeeper Server-Server Mutual Authentication is disabled. For secured networks, server-to-server authentication is considered an optional security enhancement, so the capability is disabled by default. See Cloudera documentation for your CDP release.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html",
       "score": 10,
       "categories": [
         "Authentication"
@@ -2074,7 +2095,7 @@
       "fatal": false,
       "passMessage": "CDSW TLS is enabled.",
       "errorMessage": "CDSW TLS is disabled, meaning that web traffic (including user passwords) will be unencrypted as it passes over the network.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/howto-security.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -2090,7 +2111,7 @@
       "fatal": true,
       "passMessage": "HDFS Authorization is configured",
       "errorMessage": "HDFS Authorization is disabled. Service Level Authorization is the initial authorization mechanism to ensure clients connecting to a particular Hadoop service have the necessary, pre-configured, permissions and are authorized to access the given service. For example, a MapReduce cluster can use this mechanism to allow a configured list of users/groups to submit jobs.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 10,
       "categories": [
         "Authorization"
@@ -2106,7 +2127,7 @@
       "fatal": true,
       "passMessage": "HDFS Authorization has been configured to limit the HDFS admin users away from '*'",
       "errorMessage": "HDFS Authorization is set so that any authenticated user can perform administration actions on HDFS (e.g. initiate a NameNode failover). Note, HDFS, Yarn and Hue at the very least should be added to the hadoop_authorized_admin_users list.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 1,
       "categories": [
         "Authorization"
@@ -2122,7 +2143,7 @@
       "fatal": true,
       "passMessage": "HDFS Authorization has been configured to limit HDFS users away from '*'",
       "errorMessage": "HDFS Authorization is set so that any authenticated user can access HDFS. This may be okay if other controls are in place (HDFS POSIX permissions, Ranger, etc).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "score": 1,
       "categories": [
         "Authorization"
@@ -2138,7 +2159,7 @@
       "fatal": false,
       "passMessage": "HDFS WebHDFS is disabled.",
       "errorMessage": "HDFS WebHDFS does not work with HDFS Transparent Data Encryption",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-at-rest/topics/cm-security-configure-cdp-services-for-hdfs-encryption.html",
       "failOnTrue": "false",
       "score": 1,
       "categories": [
@@ -2155,7 +2176,7 @@
       "fatal": false,
       "passMessage": "KMS ACL blacklists everyone from running PURGE operations.",
       "errorMessage": "KMS ACL does not blacklist everyone from running PURGE operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-patch-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-upgrade/latest/upgrade-cdh/topics/cm-kt-kms-operations-not-supported-by-ranger-kms.html",
       "failOnTrue": "true",
       "score": 1,
       "categories": [
@@ -2173,7 +2194,7 @@
       "fatal": false,
       "passMessage": "KMS ACL blacklists everyone from running UNDELETE operations.",
       "errorMessage": "KMS ACL does not blacklist everyone from running UNDELETE operations.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-patch-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-upgrade/latest/upgrade-cdh/topics/cm-kt-kms-operations-not-supported-by-ranger-kms.html",
       "failOnTrue": "true",
       "score": 1,
       "categories": [
@@ -2191,7 +2212,7 @@
       "fatal": false,
       "passMessage": "Kudu coarse-grained authorization has been configured and is not set to *. Only users named in the ACL are able to access and modify data in Kudu.",
       "errorMessage": "Kudu coarse-grained authorization has not been configured or has been set to *. All authenticated users have permission to access and modify data in Kudu.",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-ranger-authorization/index.html",
       "failOnTrue": "true",
       "categories": [
         "Authorization"
@@ -2211,7 +2232,8 @@
       "score": 2,
       "categories": [
         "Authentication"
-      ]
+      ],
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-kerberos-authentication/index.html"
     },
     {
       "id": 149,
@@ -2224,7 +2246,7 @@
       "failOnTrue": "true",
       "passMessage": "YARN Modern SSL/TLS Cipher Suite enabled.",
       "errorMessage": "YARN Intermediate 2018 SSL/TLS Cipher Suite enabled.  Modern 2018 (Recommended).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -2241,7 +2263,7 @@
       "failOnTrue": "true",
       "passMessage": "HDFS Modern SSL/TLS Cipher Suite enabled.",
       "errorMessage": "HDFS Intermediate 2018 SSL/TLS Cipher Suite enabled.  Modern 2018 (Recommended).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-security-overview/topics/cm-security-overview.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/security-encrypting-data-in-transit/index.html",
       "score": 1,
       "categories": [
         "Wire encryption"
@@ -2258,7 +2280,7 @@
       "failOnTrue": true,
       "passMessage": "All RHEL hosts report a supported major OS release (7, 8, or 9).",
       "errorMessage": "One or more RHEL hosts are not on major version 7, 8, or 9 (see host osType/osVersion in CM deployment export).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/cdp-private-cloud-base-installation/topics/cdpdc-os-requirements.html",
       "score": 15,
       "categories": [
         "Operating system"
@@ -2275,13 +2297,13 @@
       "failOnTrue": true,
       "passMessage": "RHEL hosts include an osVersion in the deployment export.",
       "errorMessage": "One or more RHEL hosts are missing osVersion in CM metadata (re-export deployment or refresh host data).",
-      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.1.9/cdp-deploy-guide/cm-requirements.html",
+      "documentation": "https://docs.cloudera.com/cdp-private-cloud-base/7.3.2/cdp-private-cloud-base-installation/topics/cdpdc-os-requirements.html",
       "score": 10,
       "categories": [
         "Operating system"
       ]
     }
   ],
-  "ruleListVersion": "cdp-private-cloud-base-7.1.9+ranger-atlas",
-  "_comment": "Ruleset aligned to CDP Private Cloud Base / CM 7.1.9 onward. Legacy CDH 5\u20136, SPARK2-only, Accumulo, and obsolete parcel CVE checks removed. Parcel product may still appear as CDH in CM exports for CDP 7.x runtime."
+  "ruleListVersion": "cdp-private-cloud-base-7.1.7-7.3.2",
+  "_comment": "Ruleset aligned to CDP Private Cloud Base / CM 7.1.7 through 7.3.2. Legacy CDH 5\u20136, SPARK2-only, Accumulo, and obsolete parcel CVE checks removed. Optional minCmVersion/maxCmVersion per rule gate version-specific checks. Parcel product may still appear as CDH in CM exports for CDP 7.x runtime."
 }

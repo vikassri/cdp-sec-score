@@ -8,7 +8,12 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from sec_score.models import ResultsSummary
 
 
-def render_html(summaries: list[ResultsSummary], title: str = "Security score report") -> str:
+def render_html(
+    summaries: list[ResultsSummary],
+    title: str = "Cloudera Security Check",
+    cm_version: str | None = None,
+    runtime_version: str | None = None,
+) -> str:
     env = Environment(
         loader=PackageLoader("sec_score", "templates"),
         autoescape=select_autoescape(["html", "xml"]),
@@ -28,9 +33,15 @@ def render_html(summaries: list[ResultsSummary], title: str = "Security score re
         "failedTotal": sum(c["failedCount"] for c in clusters_data),
         "fatalTotal": sum(c["fatalFailedCount"] for c in clusters_data),
     }
+    if not cm_version and clusters_data:
+        cm_version = clusters_data[0].get("cmVersion")
+    if not runtime_version and clusters_data:
+        runtime_version = clusters_data[0].get("runtimeVersion")
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     return tmpl.render(
         title=title,
+        cm_version=cm_version,
+        runtime_version=runtime_version,
         clusters=clusters_data,
         clusters_json=json.dumps(clusters_data, indent=2),
         overall=overall,

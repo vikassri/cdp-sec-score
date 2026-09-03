@@ -1,0 +1,3 @@
+[console_scripts]
+sec-score-api = sec_score.api.app:main
+sec-score-py = sec_score.cli:main

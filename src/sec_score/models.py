@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import TYPE_CHECKING, Any, Optional
+
+if TYPE_CHECKING:
+    from sec_score.rules.version import CmVersion
 
 
 def _coerce_score(v: Any) -> str:
@@ -46,6 +49,10 @@ class Rule:
     pre_condition_xpath: Optional[str] = None
     categories: list[str] = field(default_factory=list)
     output_x_paths: list[str] = field(default_factory=list)
+    min_cm_version: Optional[str] = None
+    max_cm_version: Optional[str] = None
+    min_runtime_version: Optional[str] = None
+    max_runtime_version: Optional[str] = None
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Rule:
@@ -64,6 +71,10 @@ class Rule:
             fail_on_true=_parse_bool(d.get("failOnTrue")),
             categories=list(d.get("categories") or []),
             output_x_paths=list(d.get("outputXPaths") or []),
+            min_cm_version=d.get("minCmVersion"),
+            max_cm_version=d.get("maxCmVersion"),
+            min_runtime_version=d.get("minRuntimeVersion") or d.get("minCmVersion"),
+            max_runtime_version=d.get("maxRuntimeVersion") or d.get("maxCmVersion"),
         )
 
 
@@ -76,6 +87,21 @@ class RuleList:
     def from_dict(cls, d: dict[str, Any]) -> RuleList:
         rules = [Rule.from_dict(x) for x in d.get("ruleList", [])]
         return cls(rule_list_version=d.get("ruleListVersion"), rule_list=rules)
+
+    def filter_for_version(self, version: "CmVersion") -> RuleList:
+        from sec_score.rules.version import rule_applies_to_version
+
+        filtered = [
+            rule
+            for rule in self.rule_list
+            if rule.id != 95
+            and rule_applies_to_version(
+                rule.min_runtime_version,
+                rule.max_runtime_version,
+                version,
+            )
+        ]
+        return RuleList(rule_list_version=self.rule_list_version, rule_list=filtered)
 
 
 @dataclass
@@ -143,6 +169,8 @@ class ResultsSummary:
     full_version: str
     deployment_timestamp: str
     rule_list_version: Optional[str]
+    cm_version: Optional[str] = None
+    runtime_version: Optional[str] = None
     customer_id: Optional[str] = None
     result_list: list[Result] = field(default_factory=list)
     total_score: int = 0
@@ -178,6 +206,8 @@ class ResultsSummary:
             "fullVersion": self.full_version,
             "deploymentTimestamp": self.deployment_timestamp,
             "ruleListVersion": self.rule_list_version,
+            "cmVersion": self.cm_version,
+            "runtimeVersion": self.runtime_version,
             "customerId": self.customer_id,
             "resultList": [r.to_json_obj() for r in self.result_list],
             "totalScore": self.total_score,

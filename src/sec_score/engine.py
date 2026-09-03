@@ -8,8 +8,11 @@ from xml.etree.ElementTree import Element
 import elementpath
 from lxml import etree as lxml_etree
 
+from sec_score.compatibility import build_compatibility_result
 from sec_score.json_xml import build_security_xml
 from sec_score.models import Result, ResultsSummary, Rule, RuleList, build_result
+from sec_score.progress import ProgressCallback, emit_progress
+from sec_score.rules.version import extract_cm_manager_version, resolve_runtime_version
 from sec_score.xml_fix import fix_xml_issues
 
 CLUSTER_NAME_VAR = "clusterName"
@@ -131,9 +134,27 @@ def run_assessment(
     sec_inspector: dict[str, Any] | None = None,
     cluster_name_filter: Optional[str] = None,
     customer_id: Optional[str] = None,
+    target_version: str | None = None,
+    on_progress: ProgressCallback | None = None,
 ) -> list[ResultsSummary]:
+    emit_progress(on_progress, "prepare", "Resolving cluster runtime and rule set")
+    cm_manager = extract_cm_manager_version(deployment)
+    runtime_version = resolve_runtime_version(deployment, target_version, cluster_name_filter)
+    if runtime_version:
+        active_rules = rules.filter_for_version(runtime_version)
+    else:
+        active_rules = RuleList(
+            rule_list_version=rules.rule_list_version,
+            rule_list=[r for r in rules.rule_list if r.id != 95],
+        )
+
+    cm_version_str = cm_manager.as_str() if cm_manager else None
+    runtime_version_str = runtime_version.as_str() if runtime_version else None
+
+    emit_progress(on_progress, "parse", "Building deployment XML")
     raw = build_security_xml(deployment, sec_inspector)
     fixed = fix_xml_issues(raw)
+    emit_progress(on_progress, "parse", "Parsing and compiling deployment model")
     root = parse_security_root(fixed.encode("utf-8"))
 
     cluster_xpath = _cluster_name_xpaths(cluster_name_filter)
@@ -147,6 +168,9 @@ def run_assessment(
 
     deployment_ts = _xpath_string(root, TIMESTAMP_XPATH)
     summaries: list[ResultsSummary] = []
+    rule_count = len(active_rules.rule_list)
+    total_steps = max(1, len(cluster_ctxs) * rule_count)
+    completed_steps = 0
 
     for item in cluster_ctxs:
         if hasattr(item, "text") and item.text is not None:
@@ -162,14 +186,35 @@ def run_assessment(
             version=_xpath_string(root, CLUSTER_VERSION_XPATH, variables),
             full_version=_xpath_string(root, CLUSTER_FULLVERSION_XPATH, variables),
             deployment_timestamp=deployment_ts,
-            rule_list_version=rules.rule_list_version,
+            rule_list_version=active_rules.rule_list_version,
+            cm_version=cm_version_str,
+            runtime_version=runtime_version_str,
             customer_id=customer_id,
         )
-        for rule in rules.rule_list:
+        for rule in active_rules.rule_list:
+            completed_steps += 1
+            emit_progress(
+                on_progress,
+                "evaluate",
+                f"Evaluating rule {rule.id}: {rule.description}",
+                current=completed_steps,
+                total=total_steps,
+            )
             res = execute_rule(root, rule, cname)
             if res is not None:
                 rs.add_result(res)
+        compat = build_compatibility_result(rules, cm_manager, runtime_version)
+        if compat is not None:
+            rs.add_result(compat)
         summaries.append(rs)
+
+    emit_progress(
+        on_progress,
+        "compile",
+        "Compiling assessment results",
+        current=total_steps,
+        total=total_steps,
+    )
     return summaries
 
 
